@@ -1,0 +1,61 @@
+# Python
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Виртуальное окружение
+
+.venv/
+venv/
+env/
+ENV/
+
+# База данных SQLite
+
+data/granny.db
+data/granny.db-journal
+data/granny.db-wal
+data/granny.db-shm
+*.sqlite
+*.sqlite3
+
+# Логи и результаты работы агента
+
+output/*
+!output/.gitkeep
+*.log
+*.tmp
+
+# Тестирование
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Линтер и проверка кода
+
+.ruff_cache/
+.mypy_cache/
+
+# IDE и редакторы
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Операционная система
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Секреты и переменные окружения
+
+.env
+.env.*
+!.env.example
+secrets.json
