@@ -1,0 +1,26 @@
+{
+  "host": "127.0.0.1",
+  "port": 8000,
+  "db_path": "data/granny.db",
+  "knowledge_dir": "data/knowledge",
+  "log_path": "output/agent_log.jsonl",
+  "sections": ["recipes", "cleaning", "storage", "economy", "other"],
+  "relevance_threshold": 3.0,
+  "tag_weight": 3.0,
+  "title_weight": 2.0,
+  "body_weight": 1.0,
+  "section_bonus": 1.0,
+  "availability_bonus": 1.5,
+  "intent_confidence_threshold": 0.55,
+  "min_recipe_coverage": 0.6,
+  "max_cards": 3,
+  "max_history": 10,
+  "keyword_fallback_map": {
+    "приготовить": "recipes",
+    "отмыть": "cleaning",
+    "хранить": "storage",
+    "сэкономить": "economy"
+  },
+  "medical_markers": ["диета", "гастрит", "лечить", "таблетки", "давление"],
+  "danger_markers": ["смешать хлор", "розетка", "газ"]
+}
