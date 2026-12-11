@@ -1,0 +1,10 @@
+# Стартовый список. Версии зафиксирует Амир при подключении CI (TL-04).
+fastapi
+uvicorn
+jinja2
+pymorphy3
+scikit-learn
+matplotlib
+httpx
+pytest
+ruff
