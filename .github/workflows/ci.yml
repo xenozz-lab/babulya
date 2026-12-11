@@ -20,7 +20,7 @@ jobs:
         run: pytest --cov=granny --cov-report=term-missing
       - name: Проверка базы знаний (check_base.py)
         run: |
-          if [ -f scripts/check_base.py ]; then
+          if [ -f data/knowledge/tips.json ]; then
             python scripts/check_base.py
           else
             echo "scripts/check_base.py ещё не добавлен (QA-02), шаг пропущен"
