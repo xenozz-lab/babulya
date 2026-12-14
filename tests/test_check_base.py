@@ -1,3 +1,5 @@
+"""Тесты скрипта check_base.py."""
+
 import importlib.util
 import json
 import subprocess

@@ -1,0 +1,1 @@
+[{"id":"CL-001","section":"cleaning","title":"Накипь в чайнике","tags":["чайник","накипь"],"body":"Кислота растворяет накипь.","steps":["Налейте воду","Добавьте кислоту"],"warning":"Не смешивать с хлором","agents_required":["citric_acid"],"agents_optional":["vinegar_9"],"surfaces":["plastic"],"products":[],"phase":"wet","wait_min":30,"trap":false,"source_id":"SRC-01"}]

@@ -1,3 +1,9 @@
+"""Проверка базы знаний (QA-02, п. 15.1 ТЗ).
+
+Запуск: python scripts/check_base.py [--dir DIR] [--sources FILE] [--no-limits]
+Печатает «OK: N tips, R recipes, M traps» или список ошибок. Код выхода: 0 — OK, 1 — есть ошибки.
+"""
+
 from __future__ import annotations
 import argparse
 import json
@@ -202,7 +208,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Проверка базы знаний ИИ-бабушки")
     parser.add_argument("--dir", type=Path, default=ROOT_DIR / "data" / "knowledge")
     parser.add_argument("--sources", type=Path, default=ROOT_DIR / "data" / "SOURCES.md")
-    parser.add_argument("--no-limits", action="store_true", help="не проверять минимальный объём")
+    parser.add_argument("--no-limits", action="store_true", help="не проверять минимальный объём (для тестовых баз)")
     args = parser.parse_args()
     errors, stats = check_base(args.dir, args.sources, limits=not args.no_limits)
     if errors:

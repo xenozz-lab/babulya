@@ -1,0 +1,1 @@
+[{"id":"RCP-001","title":"Омлет","category":"breakfast","time_min":10,"cost_level":"low","servings":2,"ingredients":[{"product":"egg","amount":3,"unit":"шт"}],"steps":["Взбейте","Пожарьте"],"diet_tags":[],"trap":false,"source_id":"SRC-01"}]
