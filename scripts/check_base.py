@@ -5,6 +5,7 @@
 """
 
 from __future__ import annotations
+
 import argparse
 import json
 import re
@@ -45,7 +46,80 @@ MINIMUMS = {
     "agents": 20,
     "surfaces": 10,
     "incompatibilities": 15,
-    "substitutions": 20,
+    "substitutions": 20,"""Проверка базы знаний (QA-02, п. 15.1 ТЗ).
+        pid = prod.get("id", "?")
+        if not str(prod.get("name") or "").strip():
+            errors.append(f"product {pid}: пустое поле name")
+        check_common("product", prod, sources, errors)
+
+    for agent in data["agents"]:
+        aid = agent.get("id", "?")
+        if not str(agent.get("name") or "").strip():
+            errors.append(f"agent {aid}: пустое поле name")
+        check_common("agent", agent, sources, errors)
+
+    for surf in data["surfaces"]:
+        sid = surf.get("id", "?")
+        if not str(surf.get("name") or "").strip():
+            errors.append(f"surface {sid}: пустое поле name")
+        check_common("surface", surf, sources, errors)
+
+    for inc in data["incompatibilities"]:
+        iid = inc.get("id", "?")
+        comb = inc.get("combination")
+        if not isinstance(comb, list) or len(comb) != 2:
+            errors.append(f"rule {iid}: combination должен содержать 2 средства")
+        else:
+            for aid in comb:
+                if aid not in ids["agents"]:
+                    errors.append(f"rule {iid}: неизвестное средство '{aid}'")
+        if inc.get("rule") not in INCOMPATIBILITY_RULES:
+            errors.append(f"rule {iid}: недопустимый rule '{inc.get('rule')}'")
+        check_common("rule", inc, sources, errors)
+
+    all_items = ids["products"] | ids["agents"]
+    for sub in data["substitutions"]:
+        sub_id = sub.get("id", "?")
+        for field in ("original_product_id", "replacement_product_id"):
+            ref = sub.get(field)
+            if ref not in all_items:
+                errors.append(f"substitution {sub_id}: {field} ссылается на неизвестный '{ref}'")
+        check_common("substitution", sub, sources, errors)
+
+    traps = sum(1 for key in FILES for x in data[key] if x.get("trap") is True)
+    stats = {key: len(data[key]) for key in FILES}
+    stats["traps"] = traps
+
+    if limits:
+        for key, minimum in MINIMUMS.items():
+            if stats[key] < minimum:
+                errors.append(f"объём: {key} — {stats[key]}, нужно не меньше {minimum}")
+        if not 5 <= traps <= 8:
+            errors.append(f"ловушек {traps}, нужно 5–8")
+        if len(sources) < 4:
+            errors.append(f"источников в SOURCES.md {len(sources)}, нужно не меньше 4")
+
+    return errors, stats
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Проверка базы знаний ИИ-бабушки")
+    parser.add_argument("--dir", type=Path, default=ROOT_DIR / "data" / "knowledge")
+    parser.add_argument("--sources", type=Path, default=ROOT_DIR / "data" / "SOURCES.md")
+    parser.add_argument("--no-limits", action="store_true", help="не проверять минимальный объём (для тестовых баз)")
+    args = parser.parse_args()
+    errors, stats = check_base(args.dir, args.sources, limits=not args.no_limits)
+    if errors:
+        print(f"ОШИБКИ ({len(errors)}):")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+    print(f"OK: {stats['tips']} tips, {stats['recipes']} recipes, {stats['traps']} traps")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
 }
 FILES = {
     "tips": "tips.json",
