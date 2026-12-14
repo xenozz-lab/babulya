@@ -204,6 +204,7 @@ def test_cli_execution(tmp_path: Path) -> None:
         [sys.executable, str(script), "--dir", str(kb), "--sources", str(sources), "--no-limits"],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert res.returncode == 0
     assert "OK: 1 tips, 1 recipes, 1 traps" in res.stdout
