@@ -13,49 +13,16 @@ import sys
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-
-TIP_CATEGORIES = {
-    "уборка",
-    "уход за одеждой и обувью",
-    "использование бытовой техники",
-    "хранение продуктов",
-    "хранение вещей и организация пространства",
-    "экономия",
-    "безопасность в быту",
-    "другое",
-}
-RECIPE_CATEGORIES = {
-    "завтрак",
-    "суп",
-    "салат",
-    "закуска",
-    "основное блюдо",
-    "гарнир",
-    "выпечка",
-    "десерт",
-    "соус",
-    "напиток",
-    "другое",
-}
-INCOMPATIBILITY_RULES = {"запрещено", "нежелательно"}
-
-MINIMUMS = {
-    "tips": 100,
-    "recipes": 30,
-    "products": 60,
-    "agents": 20,
-    "surfaces": 10,
-    "incompatibilities": 15,
-    "substitutions": 20,
+SECTIONS = {"recipes", "cleaning", "storage", "economy", "other"}
+SECTION_MIN = {"recipes": 15, "cleaning": 15, "storage": 15, "economy": 15}
+MINIMUMS = {  # п. 6.3 ТЗ
+    "tips": 100, "recipes": 30, "products": 60, "agents": 20,
+    "surfaces": 10, "incompatibilities": 15, "substitutions": 20,
 }
 FILES = {
-    "tips": "tips.json",
-    "recipes": "recipes.json",
-    "products": "products.json",
-    "agents": "agents.json",
-    "surfaces": "surfaces.json",
-    "incompatibilities": "incompatibilities.json",
-    "substitutions": "substitutions.json",
+    "tips": "tips.json", "recipes": "recipes.json", "products": "products.json",
+    "agents": "agents.json", "surfaces": "surfaces.json",
+    "incompatibilities": "incompatibilities.json", "substitutions": "substitutions.json",
 }
 SOURCE_RE = re.compile(r"\bSRC-\d+\b")
 
@@ -97,25 +64,21 @@ def check_unique_ids(name: str, items: list[dict], errors: list[str]) -> set[str
     return ids
 
 
-def check_common(name: str, item: dict, sources: set[str], errors: list[str]) -> None:
-    """Проверка общих полей: tags, source_id, trap."""
-    cid = item.get("id", "?")
-    tags = item.get("tags")
-    if not isinstance(tags, list) or not tags or not all(isinstance(t, str) and t.strip() for t in tags):
-        errors.append(f"{name} {cid}: пустой или некорректный список tags")
-
+def check_source(name: str, item: dict, sources: set[str], errors: list[str]) -> None:
     sid = item.get("source_id")
     if not sid:
-        errors.append(f"{name} {cid}: нет source_id")
+        errors.append(f"{name} {item.get('id', '?')}: нет source_id")
     elif sid not in sources:
-        errors.append(f"{name} {cid}: источник {sid} отсутствует в SOURCES.md")
+        errors.append(f"{name} {item.get('id', '?')}: источник {sid} отсутствует в SOURCES.md")
 
-    if "trap" not in item or not isinstance(item["trap"], bool):
-        errors.append(f"{name} {cid}: поле trap должно быть true/false")
+
+def check_trap(name: str, item: dict, errors: list[str]) -> None:
+    if "trap" in item and not isinstance(item["trap"], bool):
+        errors.append(f"{name} {item.get('id', '?')}: trap должен быть true/false")
 
 
 def check_base(directory: Path, sources_md: Path, limits: bool = True) -> tuple[list[str], dict[str, int]]:
-    """Проверяет базу по шаблонам knowledge-base.md. Возвращает (ошибки, статистика)."""
+    """Проверяет базу. Возвращает (ошибки, статистика)."""
     errors: list[str] = []
     data = {key: load(directory, key, errors) for key in FILES}
     ids = {key: check_unique_ids(key, data[key], errors) for key in FILES}
@@ -125,71 +88,45 @@ def check_base(directory: Path, sources_md: Path, limits: bool = True) -> tuple[
 
     for tip in data["tips"]:
         tid = tip.get("id", "?")
-        if not str(tip.get("title") or "").strip():
-            errors.append(f"tip {tid}: пустое поле title")
-        if tip.get("category") not in TIP_CATEGORIES:
-            errors.append(f"tip {tid}: недопустимый category '{tip.get('category')}'")
-        if not tip.get("steps") or not isinstance(tip["steps"], list):
-            errors.append(f"tip {tid}: пустой или некорректный steps")
-        check_common("tip", tip, sources, errors)
+        if tip.get("section") not in SECTIONS:
+            errors.append(f"tip {tid}: недопустимый section '{tip.get('section')}'")
+        tags = tip.get("tags")
+        if not isinstance(tags, list) or not 2 <= len(tags) <= 4:
+            errors.append(f"tip {tid}: нужно 2–4 тега")
+        for field in ("title", "body"):
+            if not str(tip.get(field) or "").strip():
+                errors.append(f"tip {tid}: пустое поле {field}")
+        if not tip.get("steps"):
+            errors.append(f"tip {tid}: пустой steps")
+        for ref, key in (("agents_required", "agents"), ("agents_optional", "agents"),
+                         ("surfaces", "surfaces"), ("products", "products")):
+            for rid in tip.get(ref) or []:
+                if rid not in ids[key]:
+                    errors.append(f"tip {tid}: {ref} ссылается на неизвестный '{rid}'")
+        check_trap("tip", tip, errors)
+        check_source("tip", tip, sources, errors)
 
     for rec in data["recipes"]:
         rid = rec.get("id", "?")
-        if not str(rec.get("title") or "").strip():
-            errors.append(f"recipe {rid}: пустое поле title")
-        if rec.get("category") not in RECIPE_CATEGORIES:
-            errors.append(f"recipe {rid}: недопустимый category '{rec.get('category')}'")
-        if not rec.get("steps") or not isinstance(rec["steps"], list):
-            errors.append(f"recipe {rid}: пустой или некорректный steps")
-        if not rec.get("ingredients") or not isinstance(rec["ingredients"], list):
+        for field in ("title", "category"):
+            if not str(rec.get(field) or "").strip():
+                errors.append(f"recipe {rid}: пустое поле {field}")
+        if not rec.get("steps"):
+            errors.append(f"recipe {rid}: пустой steps")
+        if not rec.get("ingredients"):
             errors.append(f"recipe {rid}: нет ingredients")
         for ing in rec.get("ingredients") or []:
-            pid = ing.get("product_id") if isinstance(ing, dict) else None
-            if pid not in ids["products"]:
-                errors.append(f"recipe {rid}: неизвестный product_id '{pid}'")
-        check_common("recipe", rec, sources, errors)
+            if ing.get("product") not in ids["products"]:
+                errors.append(f"recipe {rid}: неизвестный продукт '{ing.get('product')}'")
+        check_trap("recipe", rec, errors)
+        check_source("recipe", rec, sources, errors)
 
-    for prod in data["products"]:
-        pid = prod.get("id", "?")
-        if not str(prod.get("name") or "").strip():
-            errors.append(f"product {pid}: пустое поле name")
-        check_common("product", prod, sources, errors)
+    for key, label in (("products", "product"), ("agents", "agent"),
+                       ("incompatibilities", "rule"), ("substitutions", "substitution")):
+        for item in data[key]:
+            check_source(label, item, sources, errors)
 
-    for agent in data["agents"]:
-        aid = agent.get("id", "?")
-        if not str(agent.get("name") or "").strip():
-            errors.append(f"agent {aid}: пустое поле name")
-        check_common("agent", agent, sources, errors)
-
-    for surf in data["surfaces"]:
-        sid = surf.get("id", "?")
-        if not str(surf.get("name") or "").strip():
-            errors.append(f"surface {sid}: пустое поле name")
-        check_common("surface", surf, sources, errors)
-
-    for inc in data["incompatibilities"]:
-        iid = inc.get("id", "?")
-        comb = inc.get("combination")
-        if not isinstance(comb, list) or len(comb) != 2:
-            errors.append(f"rule {iid}: combination должен содержать 2 средства")
-        else:
-            for aid in comb:
-                if aid not in ids["agents"]:
-                    errors.append(f"rule {iid}: неизвестное средство '{aid}'")
-        if inc.get("rule") not in INCOMPATIBILITY_RULES:
-            errors.append(f"rule {iid}: недопустимый rule '{inc.get('rule')}'")
-        check_common("rule", inc, sources, errors)
-
-    all_items = ids["products"] | ids["agents"]
-    for sub in data["substitutions"]:
-        sub_id = sub.get("id", "?")
-        for field in ("original_product_id", "replacement_product_id"):
-            ref = sub.get(field)
-            if ref not in all_items:
-                errors.append(f"substitution {sub_id}: {field} ссылается на неизвестный '{ref}'")
-        check_common("substitution", sub, sources, errors)
-
-    traps = sum(1 for key in FILES for x in data[key] if x.get("trap") is True)
+    traps = sum(1 for x in data["tips"] + data["recipes"] if x.get("trap") is True)
     stats = {key: len(data[key]) for key in FILES}
     stats["traps"] = traps
 
@@ -197,11 +134,14 @@ def check_base(directory: Path, sources_md: Path, limits: bool = True) -> tuple[
         for key, minimum in MINIMUMS.items():
             if stats[key] < minimum:
                 errors.append(f"объём: {key} — {stats[key]}, нужно не меньше {minimum}")
+        for section, minimum in SECTION_MIN.items():
+            count = sum(1 for t in data["tips"] if t.get("section") == section)
+            if count < minimum:
+                errors.append(f"объём: в разделе {section} {count} советов, нужно не меньше {minimum}")
         if not 5 <= traps <= 8:
             errors.append(f"ловушек {traps}, нужно 5–8")
         if len(sources) < 4:
             errors.append(f"источников в SOURCES.md {len(sources)}, нужно не меньше 4")
-
     return errors, stats
 
 

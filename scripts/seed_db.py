@@ -1,20 +1,26 @@
 """CLI-скрипт для первичного наполнения и обновления SQLite БД из JSON-файлов."""
 
+import argparse
 import sys
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
+from granny.config import ConfigError, load_settings
 from granny.db.loader import KnowledgeLoadError, seed_database
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Загрузка базы знаний в SQLite")
+    parser.add_argument("--dir", type=Path, help="папка с JSON (по умолчанию из config.json)")
+    args = parser.parse_args()
     try:
+        settings = load_settings()
         stats = seed_database(
-            db_path=ROOT_DIR / "data" / "granny.db",
+            db_path=settings.db_path,
             schema_path=ROOT_DIR / "granny" / "db" / "schema.sql",
-            knowledge_dir=ROOT_DIR / "data" / "knowledge",
+            knowledge_dir=args.dir or settings.knowledge_dir,
             sources_md_path=ROOT_DIR / "data" / "SOURCES.md",
         )
         print(
@@ -22,7 +28,7 @@ def main() -> None:
             f"{stats['recipes']} рецептов, {stats['products']} продуктов, "
             f"{stats['agents']} средств, {stats['surfaces']} поверхностей."
         )
-    except KnowledgeLoadError as err:
+    except (ConfigError, KnowledgeLoadError) as err:
         print(f"ОШИБКА ЗАГРУЗКИ БАЗЫ: {err}", file=sys.stderr)
         sys.exit(1)
 

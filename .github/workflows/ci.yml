@@ -2,10 +2,15 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,10 +23,12 @@ jobs:
         run: ruff check .
       - name: Тесты (pytest)
         run: pytest --cov=granny --cov-report=term-missing
+      - name: Загрузка тестовой базы (seed_db.py)
+        run: python scripts/seed_db.py --dir tests/fixtures/mini_knowledge
       - name: Проверка базы знаний (check_base.py)
         run: |
           if [ -f data/knowledge/tips.json ]; then
             python scripts/check_base.py
           else
-            echo "scripts/check_base.py ещё не добавлен (QA-02), шаг пропущен"
+            echo "data/knowledge/tips.json ещё нет, проверка пропущена"
           fi

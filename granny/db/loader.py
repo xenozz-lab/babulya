@@ -51,8 +51,8 @@ def _parse_sources_md(sources_md_path: Path) -> list[dict]:
         if match:
             sources.append({
                 "id": match.group(1),
-                "title": match.group(2).strip(),
-                "url_or_ref": match.group(2).strip(),
+                "title": match.group(2).strip(" |"),
+                "url_or_ref": match.group(2).strip(" |"),
                 "accessed_at": None,
             })
     return sources
@@ -65,8 +65,6 @@ def seed_database(
     sources_md_path: Path = Path("data/SOURCES.md"),
 ) -> dict[str, int]:
     """Загружает JSON-файлы базы знаний в SQLite (идемпотентно)."""
-    conn = init_db(db_path, schema_path)
-
     sources = _read_json(knowledge_dir / "sources.json", required=False) or _parse_sources_md(sources_md_path)
     products = _read_json(knowledge_dir / "products.json")
     agents = _read_json(knowledge_dir / "agents.json")
@@ -76,6 +74,7 @@ def seed_database(
     incompatibilities = _read_json(knowledge_dir / "incompatibilities.json")
     substitutions = _read_json(knowledge_dir / "substitutions.json")
 
+    conn = init_db(db_path, schema_path)
     try:
         with conn:
             for table in (

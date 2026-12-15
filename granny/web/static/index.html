@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ИИ-бабушка</title>
+<link rel="stylesheet" href="/static/chat.css">
+</head>
+<body>
+<header>
+  <h1>ИИ-бабушка</h1>
+  <p>Спросите про уборку, хранение, готовку или экономию.</p>
+</header>
+<main id="log" aria-live="polite"></main>
+<form id="form">
+  <input id="question" aria-label="Ваш вопрос" placeholder="Как убрать запах из холодильника?" maxlength="500" autocomplete="off" required>
+  <button>Спросить</button>
+  <button type="button" id="reset">Новый диалог</button>
+</form>
+<script src="/static/chat.js"></script>
+</body>
+</html>
