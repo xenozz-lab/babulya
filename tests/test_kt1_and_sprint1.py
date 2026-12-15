@@ -10,14 +10,16 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from granny.app import create_app
-from granny.config import ROOT_DIR, load_settings
 from granny.core.agent import DANGER_TEXT, MEDICAL_TEXT, UNKNOWN_TEXT, Agent
 from granny.core.nlu.entities import Constraints, EntityExtractor
-from granny.core.nlu.normalizer import TextNormalizer
 from granny.core.search.ranker import Ranker
-from granny.db.loader import seed_database
 from granny.db.repository import Repository
+
+from granny.app import create_app
+from granny.config import ROOT_DIR, load_settings
+from granny.core.nlu.normalizer import TextNormalizer
+from granny.db.loader import seed_database
+
 
 EVAL_CANDIDATE_PATHS = [
     ROOT_DIR / "data" / "nlu" / "eval_questions.json",
