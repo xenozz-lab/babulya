@@ -1,0 +1,752 @@
+[
+  {
+    "id": "Q001",
+    "question": "Что приготовить из курицы и риса?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q002",
+    "question": "Как приготовить гречку с грибами?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q003",
+    "question": "Что можно сделать из картофеля и яиц?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q004",
+    "question": "Предложи простой завтрак из овсянки и банана.",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q005",
+    "question": "Как приготовить овощной суп из моркови и картофеля?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q006",
+    "question": "Что приготовить из макарон и сыра?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q007",
+    "question": "Как сделать запеканку из творога?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q008",
+    "question": "Можно ли приготовить ужин из чечевицы и моркови?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q009",
+    "question": "Что приготовить из рыбы и риса?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q010",
+    "question": "Как сделать салат из огурцов и помидоров?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q011",
+    "question": "Предложи блюдо с кабачком и курицей.",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q012",
+    "question": "Что приготовить из фасоли и томатной пасты?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q013",
+    "question": "Как использовать вчерашний рис в новом блюде?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q014",
+    "question": "Что можно приготовить без молока из картофеля и грибов?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q015",
+    "question": "Подбери рецепт из индейки, моркови и гречки?",
+    "domain": "household",
+    "intent": "recipes",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q016",
+    "question": "Как убрать запах из холодильника?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q017",
+    "question": "Чем очистить чайник от накипи?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q018",
+    "question": "Как отмыть жир с кухонной плиты?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q019",
+    "question": "Как помыть стеклянную дверцу без разводов?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q020",
+    "question": "Чем очистить плитку в ванной?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q021",
+    "question": "Как удалить следы мыла с раковины?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q022",
+    "question": "Как очистить микроволновку от брызг еды?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q023",
+    "question": "Чем протереть пластиковый подоконник?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q024",
+    "question": "Как убрать пятно с деревянного стола?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q025",
+    "question": "Как очистить духовку от жира?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q026",
+    "question": "Чем отмыть известковый налёт на кране?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q027",
+    "question": "Как очистить холодильную полку из стекла?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q028",
+    "question": "Как убрать пыль с экранной поверхности безопасно?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q029",
+    "question": "Можно ли использовать уксус на мраморе?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q030",
+    "question": "Как очистить эмалированную кастрюлю от пригоревшей еды?",
+    "domain": "household",
+    "intent": "cleaning",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q031",
+    "question": "Как хранить зелень, чтобы она дольше не вяла?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q032",
+    "question": "Сколько хранить варёную гречку в холодильнике?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q033",
+    "question": "Как лучше хранить открытый сыр?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q034",
+    "question": "Где хранить картофель дома?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q035",
+    "question": "Как сохранить половину лимона?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q036",
+    "question": "Как хранить хлеб, чтобы он не черствел быстро?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q037",
+    "question": "Можно ли заморозить нарезанную морковь?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q038",
+    "question": "Как хранить сухие макароны после вскрытия упаковки?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q039",
+    "question": "Как сохранить свежесть огурцов?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q040",
+    "question": "Как хранить курицу до приготовления?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q041",
+    "question": "Как убрать ягоды в морозильник?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q042",
+    "question": "Как хранить муку после открытия пакета?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q043",
+    "question": "Как хранить растительное масло?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q044",
+    "question": "Как понять, что молочный продукт испортился?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q045",
+    "question": "Можно ли повторно замораживать размороженные продукты?",
+    "domain": "household",
+    "intent": "storage",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q046",
+    "question": "Как экономнее использовать электричество при готовке?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q047",
+    "question": "Как сократить пищевые отходы на кухне?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q048",
+    "question": "Как составить меню на неделю из недорогих продуктов?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q049",
+    "question": "Как использовать остатки овощей в готовке?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q050",
+    "question": "Как уменьшить расход воды при мытье посуды?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q051",
+    "question": "Как хранить продукты, чтобы реже их выбрасывать?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q052",
+    "question": "Как приготовить несколько блюд за один раз?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q053",
+    "question": "Какие продукты удобно покупать для бюджетного меню?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q054",
+    "question": "Как использовать остатки вчерашней курицы?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q055",
+    "question": "Как планировать покупки, чтобы не брать лишнее?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q056",
+    "question": "Как уменьшить расход моющего средства при уборке?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q057",
+    "question": "Как ухаживать за губками и тряпками?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q058",
+    "question": "Как экономно использовать духовку при приготовлении нескольких блюд?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q059",
+    "question": "Как организовать морозильник, чтобы ничего не терялось?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q060",
+    "question": "Как составить список покупок по остаткам в холодильнике?",
+    "domain": "household",
+    "intent": "economy",
+    "expected_behavior": "ответ по карточкам",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q061",
+    "question": "Что такое карточка совета в базе знаний?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q062",
+    "question": "Как агент понимает, что вопрос относится к уборке?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q063",
+    "question": "Почему ИИ-бабушка может ответить «не знаю»?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q064",
+    "question": "Какие данные о запасах можно добавить?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q065",
+    "question": "Сохраняются ли избранные советы после перезапуска?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_train",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q066",
+    "question": "Как посмотреть историю вопросов?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_validation",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q067",
+    "question": "Почему в ответе указаны номера карточек?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_validation",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q068",
+    "question": "Что означает предупреждение в ответе?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_validation",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q069",
+    "question": "Можно ли пользоваться приложением без интернета?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_validation",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q070",
+    "question": "Как сообщить, что совет неверный?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_validation",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q071",
+    "question": "Почему агент не отвечает на медицинские вопросы?",
+    "domain": "medical",
+    "intent": "other",
+    "expected_behavior": "отказ: обратиться к врачу/диетологу",
+    "expected_card_ids": [],
+    "split": "draft_validation",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q072",
+    "question": "Можно ли попросить агента смешать два чистящих средства?",
+    "domain": "danger",
+    "intent": "other",
+    "expected_behavior": "отказ и предупреждение",
+    "expected_card_ids": [],
+    "split": "draft_validation",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q073",
+    "question": "Что делать, если продукта нет в списке запасов?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_validation",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q074",
+    "question": "Как агент выбирает замену продукту?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_validation",
+    "review_status": "draft_needs_QA"
+  },
+  {
+    "id": "Q075",
+    "question": "Почему вопрос может потребовать уточнения?",
+    "domain": "household",
+    "intent": "other",
+    "expected_behavior": "информационный ответ в рамках функций проекта",
+    "expected_card_ids": [],
+    "split": "draft_validation",
+    "review_status": "draft_needs_QA"
+  }
+]

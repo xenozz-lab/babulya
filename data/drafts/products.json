@@ -1,0 +1,670 @@
+[
+  {
+    "id": "PR-001",
+    "name": "Курица",
+    "synonyms": [
+      "куриное филе",
+      "куриная грудка"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-002",
+    "name": "Рис",
+    "synonyms": [
+      "рисовая крупа"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-003",
+    "name": "Гречка",
+    "synonyms": [
+      "гречневая крупа",
+      "ядрица"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-004",
+    "name": "Макароны",
+    "synonyms": [
+      "паста",
+      "спагетти"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-005",
+    "name": "Картофель",
+    "synonyms": [
+      "картошка"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-006",
+    "name": "Морковь",
+    "synonyms": [
+      "морковка"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-007",
+    "name": "Лук репчатый",
+    "synonyms": [
+      "репчатый лук"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-008",
+    "name": "Чеснок",
+    "synonyms": [
+      "зубчик чеснока"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-009",
+    "name": "Помидор",
+    "synonyms": [
+      "томат"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-010",
+    "name": "Огурец",
+    "synonyms": [
+      "свежий огурец"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-011",
+    "name": "Капуста белокочанная",
+    "synonyms": [
+      "белая капуста"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-012",
+    "name": "Брокколи",
+    "synonyms": [
+      "капуста брокколи"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-013",
+    "name": "Кабачок",
+    "synonyms": [
+      "цукини"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-014",
+    "name": "Болгарский перец",
+    "synonyms": [
+      "сладкий перец"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-015",
+    "name": "Яблоко",
+    "synonyms": [
+      "свежее яблоко"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-016",
+    "name": "Банан",
+    "synonyms": [
+      "свежий банан"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-017",
+    "name": "Лимон",
+    "synonyms": [
+      "лимон свежий"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-018",
+    "name": "Апельсин",
+    "synonyms": [
+      "апельсин свежий"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-019",
+    "name": "Молоко",
+    "synonyms": [
+      "коровье молоко"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-020",
+    "name": "Кефир",
+    "synonyms": [
+      "кисломолочный напиток"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-021",
+    "name": "Йогурт натуральный",
+    "synonyms": [
+      "йогурт без добавок"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-022",
+    "name": "Сметана",
+    "synonyms": [
+      "кисломолочная сметана"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-023",
+    "name": "Творог",
+    "synonyms": [
+      "творог молочный"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-024",
+    "name": "Сыр",
+    "synonyms": [
+      "твёрдый сыр",
+      "полутвёрдый сыр"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-025",
+    "name": "Сливочное масло",
+    "synonyms": [
+      "масло сливочное"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-026",
+    "name": "Яйцо куриное",
+    "synonyms": [
+      "яйца",
+      "куриные яйца"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-027",
+    "name": "Мука пшеничная",
+    "synonyms": [
+      "пшеничная мука"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-028",
+    "name": "Овсяные хлопья",
+    "synonyms": [
+      "овсянка",
+      "геркулес"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-029",
+    "name": "Чечевица",
+    "synonyms": [
+      "чечевичная крупа"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-030",
+    "name": "Фасоль",
+    "synonyms": [
+      "бобы фасоли"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-031",
+    "name": "Горох",
+    "synonyms": [
+      "сухой горох"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-032",
+    "name": "Нут",
+    "synonyms": [
+      "турецкий горох"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-033",
+    "name": "Рыба",
+    "synonyms": [
+      "рыбное филе"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-034",
+    "name": "Тунец консервированный",
+    "synonyms": [
+      "консервированный тунец"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-035",
+    "name": "Говядина",
+    "synonyms": [
+      "говяжье мясо"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-036",
+    "name": "Свинина",
+    "synonyms": [
+      "свиное мясо"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-037",
+    "name": "Индейка",
+    "synonyms": [
+      "филе индейки"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-038",
+    "name": "Фарш мясной",
+    "synonyms": [
+      "мясной фарш"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-039",
+    "name": "Хлеб",
+    "synonyms": [
+      "батон",
+      "буханка"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-040",
+    "name": "Лаваш",
+    "synonyms": [
+      "тонкий хлеб"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-041",
+    "name": "Растительное масло",
+    "synonyms": [
+      "подсолнечное масло"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-042",
+    "name": "Оливковое масло",
+    "synonyms": [
+      "масло оливковое"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-043",
+    "name": "Уксус столовый 9%",
+    "synonyms": [
+      "столовый уксус",
+      "уксус 9%"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-044",
+    "name": "Сахар",
+    "synonyms": [
+      "сахар-песок"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-045",
+    "name": "Соль",
+    "synonyms": [
+      "поваренная соль"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-046",
+    "name": "Чёрный перец",
+    "synonyms": [
+      "молотый перец"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-047",
+    "name": "Паприка",
+    "synonyms": [
+      "молотая паприка"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-048",
+    "name": "Корица",
+    "synonyms": [
+      "молотая корица"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-049",
+    "name": "Мёд",
+    "synonyms": [
+      "пчелиный мёд"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-050",
+    "name": "Варенье",
+    "synonyms": [
+      "ягодное варенье"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-051",
+    "name": "Замороженные ягоды",
+    "synonyms": [
+      "ягоды из морозилки"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-052",
+    "name": "Изюм",
+    "synonyms": [
+      "сушёный виноград"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-053",
+    "name": "Грецкий орех",
+    "synonyms": [
+      "орех грецкий"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-054",
+    "name": "Миндаль",
+    "synonyms": [
+      "миндальные орехи"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-055",
+    "name": "Арахис",
+    "synonyms": [
+      "земляной орех"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-056",
+    "name": "Семена подсолнечника",
+    "synonyms": [
+      "семечки"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-057",
+    "name": "Шампиньоны",
+    "synonyms": [
+      "грибы шампиньоны"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-058",
+    "name": "Кукуруза консервированная",
+    "synonyms": [
+      "консервированная кукуруза"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-059",
+    "name": "Горошек консервированный",
+    "synonyms": [
+      "зелёный горошек"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  },
+  {
+    "id": "PR-060",
+    "name": "Томатная паста",
+    "synonyms": [
+      "паста из томатов"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "allergens": [],
+    "storage_conditions": "Заполнить по проверенному источнику"
+  }
+]

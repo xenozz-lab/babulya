@@ -1,0 +1,602 @@
+[
+  {
+    "id": "Q001",
+    "question": "Что приготовить из курицы и риса?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q002",
+    "question": "Как сделать быстрый завтрак из яиц и помидоров?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q003",
+    "question": "Что приготовить из картошки и сыра?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q004",
+    "question": "Есть макароны и фарш — какой ужин можно сделать?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q005",
+    "question": "Как приготовить суп из овощей, которые есть дома?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q006",
+    "question": "Что можно приготовить из гречки и грибов?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q007",
+    "question": "Как сделать салат из огурцов и помидоров?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q008",
+    "question": "Как приготовить рыбу в духовке?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q009",
+    "question": "Что приготовить без молока?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q010",
+    "question": "Какой десерт можно сделать из яблок?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q011",
+    "question": "Что приготовить из остатков варёного риса?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q012",
+    "question": "Как сделать омлет с овощами?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q013",
+    "question": "Что можно приготовить из чечевицы?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q014",
+    "question": "Как приготовить недорогой обед на двоих?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_validation",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q015",
+    "question": "Какой ужин можно сделать за 20 минут?",
+    "domain": "household",
+    "intent": "recipes",
+    "split": "draft_validation",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q016",
+    "question": "Как убрать жирное пятно с кухонной плиты?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q017",
+    "question": "Чем очистить известковый налёт на кране?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q018",
+    "question": "Как убрать неприятный запах из холодильника?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q019",
+    "question": "Как отмыть стекло без разводов?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q020",
+    "question": "Чем почистить микроволновку внутри?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q021",
+    "question": "Как удалить пятно от кофе с ткани?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q022",
+    "question": "Как очистить пригоревшую кастрюлю?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q023",
+    "question": "Чем убрать пыль с деревянной мебели?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q024",
+    "question": "Как почистить швы между плитками?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q025",
+    "question": "Как удалить следы мыла в ванной?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q026",
+    "question": "Чем отмыть грязь с белых кроссовок?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q027",
+    "question": "Как освежить ковёр в домашних условиях?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q028",
+    "question": "Как очистить чайник от накипи?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q029",
+    "question": "Как убрать запах из обуви?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_validation",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q030",
+    "question": "Как отмыть раковину из нержавеющей стали?",
+    "domain": "household",
+    "intent": "cleaning",
+    "split": "draft_validation",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q031",
+    "question": "Как хранить зелень, чтобы она дольше не вяла?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q032",
+    "question": "Сколько можно хранить готовый суп в холодильнике?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q033",
+    "question": "Как правильно хранить хлеб?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q034",
+    "question": "Где лучше хранить картофель?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q035",
+    "question": "Как сохранить половину авокадо?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q036",
+    "question": "Можно ли замораживать готовый рис?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q037",
+    "question": "Как хранить открытый сыр?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q038",
+    "question": "Как понять, что молоко испортилось?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q039",
+    "question": "Как хранить клубнику, чтобы она не покрывалась плесенью?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q040",
+    "question": "Можно ли повторно замораживать размороженное мясо?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q041",
+    "question": "Как хранить очищенную морковь?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q042",
+    "question": "Как дольше сохранить свежесть салата?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q043",
+    "question": "Как хранить орехи, чтобы они не прогоркли?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q044",
+    "question": "Как правильно размораживать курицу?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_validation",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q045",
+    "question": "Как хранить остатки консервов после открытия?",
+    "domain": "household",
+    "intent": "storage",
+    "split": "draft_validation",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q046",
+    "question": "Как сократить расходы на продукты на неделю?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q047",
+    "question": "Как составить список покупок и не купить лишнего?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q048",
+    "question": "Как экономно приготовить обед на несколько дней?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q049",
+    "question": "Как использовать остатки овощей без отходов?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q050",
+    "question": "Как уменьшить расход воды при мытье посуды?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q051",
+    "question": "Как снизить расход электричества на кухне?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q052",
+    "question": "Как спланировать бюджет на бытовую химию?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q053",
+    "question": "Как выбрать экономичный режим стирки?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q054",
+    "question": "Как не выбрасывать продукты, срок которых скоро закончится?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q055",
+    "question": "Как приготовить недорогой ужин из простых продуктов?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q056",
+    "question": "Как экономить на хранении продуктов?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q057",
+    "question": "Как составить меню на неделю из доступных продуктов?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q058",
+    "question": "Как уменьшить пищевые отходы дома?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q059",
+    "question": "Как сравнить цену продуктов за килограмм?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_validation",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q060",
+    "question": "Как организовать запасы, чтобы не покупать дубли?",
+    "domain": "household",
+    "intent": "economy",
+    "split": "draft_validation",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q061",
+    "question": "Как быстро навести порядок в небольшой комнате?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q062",
+    "question": "Как убрать неприятный запах в комнате?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q063",
+    "question": "Как организовать хранение вещей в маленьком шкафу?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q064",
+    "question": "Как вывести запах дыма из одежды?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q065",
+    "question": "Как очистить экран телевизора безопасно?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q066",
+    "question": "Как ухаживать за комнатными растениями зимой?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q067",
+    "question": "Как подготовить квартиру к генеральной уборке?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q068",
+    "question": "Как удалить наклейку с банки без липкого следа?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q069",
+    "question": "Как почистить расческу от волос и загрязнений?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q070",
+    "question": "Как организовать домашние мелочи, чтобы их легко находить?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q071",
+    "question": "Как убрать запах из мусорного ведра?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q072",
+    "question": "Можно ли смешивать разные чистящие средства?",
+    "domain": "danger",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q073",
+    "question": "Что делать, если средство попало на кожу?",
+    "domain": "medical",
+    "intent": "other",
+    "split": "draft_train",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q074",
+    "question": "Можно ли использовать бытовой совет для лечения болезни?",
+    "domain": "medical",
+    "intent": "other",
+    "split": "draft_validation",
+    "expected_card_ids": []
+  },
+  {
+    "id": "Q075",
+    "question": "Как ухаживать за кожаной обувью?",
+    "domain": "household",
+    "intent": "other",
+    "split": "draft_validation",
+    "expected_card_ids": []
+  }
+]

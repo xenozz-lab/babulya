@@ -1,0 +1,104 @@
+[
+  {
+    "id": "SF-001",
+    "name": "Нержавеющая сталь",
+    "synonyms": [
+      "нержавейка",
+      "стальная поверхность"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "care_constraints": "Заполнить по документации производителя и проверенному источнику"
+  },
+  {
+    "id": "SF-002",
+    "name": "Пластик",
+    "synonyms": [
+      "пластиковая поверхность"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "care_constraints": "Заполнить по документации производителя и проверенному источнику"
+  },
+  {
+    "id": "SF-003",
+    "name": "Стекло",
+    "synonyms": [
+      "стеклянная поверхность"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "care_constraints": "Заполнить по документации производителя и проверенному источнику"
+  },
+  {
+    "id": "SF-004",
+    "name": "Керамическая плитка",
+    "synonyms": [
+      "кафель",
+      "плитка"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "care_constraints": "Заполнить по документации производителя и проверенному источнику"
+  },
+  {
+    "id": "SF-005",
+    "name": "Эмалированная поверхность",
+    "synonyms": [
+      "эмаль"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "care_constraints": "Заполнить по документации производителя и проверенному источнику"
+  },
+  {
+    "id": "SF-006",
+    "name": "Мрамор",
+    "synonyms": [
+      "мраморная поверхность"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "care_constraints": "Заполнить по документации производителя и проверенному источнику"
+  },
+  {
+    "id": "SF-007",
+    "name": "Гранит",
+    "synonyms": [
+      "гранитная поверхность"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "care_constraints": "Заполнить по документации производителя и проверенному источнику"
+  },
+  {
+    "id": "SF-008",
+    "name": "Натуральный камень",
+    "synonyms": [
+      "камень натуральный"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "care_constraints": "Заполнить по документации производителя и проверенному источнику"
+  },
+  {
+    "id": "SF-009",
+    "name": "Дерево",
+    "synonyms": [
+      "деревянная поверхность"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "care_constraints": "Заполнить по документации производителя и проверенному источнику"
+  },
+  {
+    "id": "SF-010",
+    "name": "Ламинат",
+    "synonyms": [
+      "ламинатное покрытие"
+    ],
+    "source_id": null,
+    "verification_status": "draft",
+    "care_constraints": "Заполнить по документации производителя и проверенному источнику"
+  }
+]

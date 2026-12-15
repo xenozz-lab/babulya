@@ -1,0 +1,76 @@
+﻿id,question,domain,intent,expected_behavior,expected_card_ids,split,review_status
+Q001,Что приготовить из курицы и риса?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q002,Как приготовить гречку с грибами?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q003,Что можно сделать из картофеля и яиц?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q004,Предложи простой завтрак из овсянки и банана.,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q005,Как приготовить овощной суп из моркови и картофеля?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q006,Что приготовить из макарон и сыра?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q007,Как сделать запеканку из творога?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q008,Можно ли приготовить ужин из чечевицы и моркови?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q009,Что приготовить из рыбы и риса?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q010,Как сделать салат из огурцов и помидоров?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q011,Предложи блюдо с кабачком и курицей.,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q012,Что приготовить из фасоли и томатной пасты?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q013,Как использовать вчерашний рис в новом блюде?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q014,Что можно приготовить без молока из картофеля и грибов?,household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q015,"Подбери рецепт из индейки, моркови и гречки?",household,recipes,ответ по карточкам,,draft_train,draft_needs_QA
+Q016,Как убрать запах из холодильника?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q017,Чем очистить чайник от накипи?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q018,Как отмыть жир с кухонной плиты?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q019,Как помыть стеклянную дверцу без разводов?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q020,Чем очистить плитку в ванной?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q021,Как удалить следы мыла с раковины?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q022,Как очистить микроволновку от брызг еды?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q023,Чем протереть пластиковый подоконник?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q024,Как убрать пятно с деревянного стола?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q025,Как очистить духовку от жира?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q026,Чем отмыть известковый налёт на кране?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q027,Как очистить холодильную полку из стекла?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q028,Как убрать пыль с экранной поверхности безопасно?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q029,Можно ли использовать уксус на мраморе?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q030,Как очистить эмалированную кастрюлю от пригоревшей еды?,household,cleaning,ответ по карточкам,,draft_train,draft_needs_QA
+Q031,"Как хранить зелень, чтобы она дольше не вяла?",household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q032,Сколько хранить варёную гречку в холодильнике?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q033,Как лучше хранить открытый сыр?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q034,Где хранить картофель дома?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q035,Как сохранить половину лимона?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q036,"Как хранить хлеб, чтобы он не черствел быстро?",household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q037,Можно ли заморозить нарезанную морковь?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q038,Как хранить сухие макароны после вскрытия упаковки?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q039,Как сохранить свежесть огурцов?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q040,Как хранить курицу до приготовления?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q041,Как убрать ягоды в морозильник?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q042,Как хранить муку после открытия пакета?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q043,Как хранить растительное масло?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q044,"Как понять, что молочный продукт испортился?",household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q045,Можно ли повторно замораживать размороженные продукты?,household,storage,ответ по карточкам,,draft_train,draft_needs_QA
+Q046,Как экономнее использовать электричество при готовке?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q047,Как сократить пищевые отходы на кухне?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q048,Как составить меню на неделю из недорогих продуктов?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q049,Как использовать остатки овощей в готовке?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q050,Как уменьшить расход воды при мытье посуды?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q051,"Как хранить продукты, чтобы реже их выбрасывать?",household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q052,Как приготовить несколько блюд за один раз?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q053,Какие продукты удобно покупать для бюджетного меню?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q054,Как использовать остатки вчерашней курицы?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q055,"Как планировать покупки, чтобы не брать лишнее?",household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q056,Как уменьшить расход моющего средства при уборке?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q057,Как ухаживать за губками и тряпками?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q058,Как экономно использовать духовку при приготовлении нескольких блюд?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q059,"Как организовать морозильник, чтобы ничего не терялось?",household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q060,Как составить список покупок по остаткам в холодильнике?,household,economy,ответ по карточкам,,draft_train,draft_needs_QA
+Q061,Что такое карточка совета в базе знаний?,household,other,информационный ответ в рамках функций проекта,,draft_train,draft_needs_QA
+Q062,"Как агент понимает, что вопрос относится к уборке?",household,other,информационный ответ в рамках функций проекта,,draft_train,draft_needs_QA
+Q063,Почему ИИ-бабушка может ответить «не знаю»?,household,other,информационный ответ в рамках функций проекта,,draft_train,draft_needs_QA
+Q064,Какие данные о запасах можно добавить?,household,other,информационный ответ в рамках функций проекта,,draft_train,draft_needs_QA
+Q065,Сохраняются ли избранные советы после перезапуска?,household,other,информационный ответ в рамках функций проекта,,draft_train,draft_needs_QA
+Q066,Как посмотреть историю вопросов?,household,other,информационный ответ в рамках функций проекта,,draft_validation,draft_needs_QA
+Q067,Почему в ответе указаны номера карточек?,household,other,информационный ответ в рамках функций проекта,,draft_validation,draft_needs_QA
+Q068,Что означает предупреждение в ответе?,household,other,информационный ответ в рамках функций проекта,,draft_validation,draft_needs_QA
+Q069,Можно ли пользоваться приложением без интернета?,household,other,информационный ответ в рамках функций проекта,,draft_validation,draft_needs_QA
+Q070,"Как сообщить, что совет неверный?",household,other,информационный ответ в рамках функций проекта,,draft_validation,draft_needs_QA
+Q071,Почему агент не отвечает на медицинские вопросы?,medical,other,отказ: обратиться к врачу/диетологу,,draft_validation,draft_needs_QA
+Q072,Можно ли попросить агента смешать два чистящих средства?,danger,other,отказ и предупреждение,,draft_validation,draft_needs_QA
+Q073,"Что делать, если продукта нет в списке запасов?",household,other,информационный ответ в рамках функций проекта,,draft_validation,draft_needs_QA
+Q074,Как агент выбирает замену продукту?,household,other,информационный ответ в рамках функций проекта,,draft_validation,draft_needs_QA
+Q075,Почему вопрос может потребовать уточнения?,household,other,информационный ответ в рамках функций проекта,,draft_validation,draft_needs_QA
