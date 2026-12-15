@@ -13,9 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from granny.core.agent import DEFAULT_TRAIN_PATHS  # noqa: E402
-from granny.core.nlu.classifier import IntentClassifier, load_samples  # noqa: E402
-from granny.core.nlu.normalizer import TextNormalizer  # noqa: E402
+from granny.core.agent import DEFAULT_TRAIN_PATHS
+from granny.core.nlu.classifier import IntentClassifier, load_samples
+from granny.core.nlu.normalizer import TextNormalizer
 
 
 def main() -> None:

@@ -17,11 +17,11 @@ class DatabaseNotReadyError(Exception):
 def _decode(row: sqlite3.Row) -> dict[str, Any]:
     """Превращает строку в dict, разбирая колонки *_json."""
     result: dict[str, Any] = {}
-    for key in row.keys():
+    for key, value in dict(row).items():
         if key.endswith("_json"):
-            result[key.removesuffix("_json")] = json.loads(row[key])
+            result[key.removesuffix("_json")] = json.loads(value)
         else:
-            result[key] = row[key]
+            result[key] = value
     if "is_trap" in result:
         result["is_trap"] = bool(result["is_trap"])
     return result
