@@ -79,5 +79,59 @@
     "severity": "warning",
     "reason": "Абразивы царапают акрил.",
     "source_id": "SRC-05"
+  },
+  {
+    "id": "INC-010",
+    "kind": "agent-agent",
+    "a": "type:chlorine",
+    "b": "type:peroxide",
+    "severity": "danger",
+    "reason": "Хлорный и кислородный отбеливатели вместе вызывают бурное выделение газов и теряют эффективность.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-011",
+    "kind": "agent-agent",
+    "a": "type:drain_cleaner",
+    "b": "type:acid",
+    "severity": "danger",
+    "reason": "Щелочное средство для труб при контакте с кислотой бурно вскипает и разбрызгивается.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-012",
+    "kind": "agent-agent",
+    "a": "type:drain_cleaner",
+    "b": "type:chlorine",
+    "severity": "danger",
+    "reason": "Смешивание средства для прочистки труб с белизной выделяет токсичные пары.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-013",
+    "kind": "agent-surface",
+    "a": "type:solvent",
+    "b": "plastic",
+    "severity": "warning",
+    "reason": "Растворители разъедают и мутят пластиковые поверхности.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "INC-014",
+    "kind": "agent-surface",
+    "a": "type:solvent",
+    "b": "wood",
+    "severity": "warning",
+    "reason": "Растворители снимают лак и повреждают деревянные поверхности.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "INC-015",
+    "kind": "agent-surface",
+    "a": "type:chlorine",
+    "b": "wood",
+    "severity": "warning",
+    "reason": "Хлорсодержащие средства обесцвечивают и портят древесину.",
+    "source_id": "SRC-05"
   }
 ]

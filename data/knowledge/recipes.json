@@ -145,6 +145,536 @@
     "source_id": "SRC-02"
   },
   {
+    "id": "RCP-007",
+    "title": "Овсяная каша на молоке",
+    "category": "breakfast",
+    "time_min": 15,
+    "cost_level": "low",
+    "servings": 2,
+    "ingredients": [
+      {"product": "oatmeal", "amount": 100, "unit": "г", "optional": false},
+      {"product": "milk", "amount": 300, "unit": "мл", "optional": false},
+      {"product": "sugar", "amount": 1, "unit": "ст. л.", "optional": true},
+      {"product": "butter", "amount": 1, "unit": "ч. л.", "optional": true},
+      {"product": "salt", "amount": 1, "unit": "щепотка", "optional": false}
+    ],
+    "steps": [
+      "Доведите молоко до кипения, добавьте соль и сахар.",
+      "Всыпьте овсяные хлопья и варите на слабом огне 5–7 минут.",
+      "Добавьте кусочек масла и дайте настояться под крышкой."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит глютен и молоко.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-008",
+    "title": "Сырники из творога",
+    "category": "breakfast",
+    "time_min": 25,
+    "cost_level": "medium",
+    "servings": 2,
+    "ingredients": [
+      {"product": "cottage_cheese", "amount": 300, "unit": "г", "optional": false},
+      {"product": "egg", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "flour", "amount": 3, "unit": "ст. л.", "optional": false},
+      {"product": "sugar", "amount": 2, "unit": "ст. л.", "optional": false},
+      {"product": "sunflower_oil", "amount": 2, "unit": "ст. л.", "optional": false}
+    ],
+    "steps": [
+      "Разомните творог с яйцом и сахаром.",
+      "Добавьте муку и сформируйте небольшие лепёшки.",
+      "Обжарьте на сковороде с маслом до золотистой корочки с обеих сторон."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит молоко, яйца и глютен.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-009",
+    "title": "Оладьи на кефире",
+    "category": "breakfast",
+    "time_min": 25,
+    "cost_level": "low",
+    "servings": 3,
+    "ingredients": [
+      {"product": "kefir", "amount": 250, "unit": "мл", "optional": false},
+      {"product": "flour", "amount": 200, "unit": "г", "optional": false},
+      {"product": "egg", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "sugar", "amount": 2, "unit": "ст. л.", "optional": false},
+      {"product": "baking_powder", "amount": 1, "unit": "ч. л.", "optional": false},
+      {"product": "sunflower_oil", "amount": 3, "unit": "ст. л.", "optional": false}
+    ],
+    "steps": [
+      "Смешайте тёплый кефир, яйцо, сахар и соль.",
+      "Всыпьте муку с разрыхлителем и замесите густое тесто.",
+      "Выкладывайте ложкой на разогретую сковороду и жарьте под крышкой."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит молоко, яйца и глютен.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-010",
+    "title": "Манная каша без комочков",
+    "category": "breakfast",
+    "time_min": 10,
+    "cost_level": "low",
+    "servings": 2,
+    "ingredients": [
+      {"product": "milk", "amount": 400, "unit": "мл", "optional": false},
+      {"product": "semolina", "amount": 3, "unit": "ст. л.", "optional": false},
+      {"product": "sugar", "amount": 1, "unit": "ст. л.", "optional": false},
+      {"product": "butter", "amount": 1, "unit": "ч. л.", "optional": true},
+      {"product": "salt", "amount": 1, "unit": "щепотка", "optional": false}
+    ],
+    "steps": [
+      "Вскипятите молоко с сахаром и щепоткой соли.",
+      "Тонкой струйкой всыпьте манку, непрерывно помешивая венчиком.",
+      "Варите 2–3 минуты на слабом огне и заправьте маслом."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит молоко и глютен.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-011",
+    "title": "Куриный суп с лапшой и картофелем",
+    "category": "lunch",
+    "time_min": 50,
+    "cost_level": "medium",
+    "servings": 4,
+    "ingredients": [
+      {"product": "chicken_breast", "amount": 300, "unit": "г", "optional": false},
+      {"product": "potato", "amount": 3, "unit": "шт", "optional": false},
+      {"product": "carrot", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "pasta", "amount": 70, "unit": "г", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Отварите куриную грудку 20 минут, снимите пену и нарежьте мясо.",
+      "Добавьте в бульон нарезанный картофель, лук и морковь, варите 15 минут.",
+      "Всыпьте мелкие макароны и варите ещё 5–7 минут до готовности."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит глютен.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-012",
+    "title": "Гороховый суп",
+    "category": "lunch",
+    "time_min": 70,
+    "cost_level": "low",
+    "servings": 4,
+    "ingredients": [
+      {"product": "peas", "amount": 200, "unit": "г", "optional": false},
+      {"product": "potato", "amount": 3, "unit": "шт", "optional": false},
+      {"product": "carrot", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "sunflower_oil", "amount": 2, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Промойте колотый горох и варите в 1,5 л воды 40 минут до размягчения.",
+      "Добавьте нарезанный картофель и обжаренные лук с морковью.",
+      "Посолите и варите ещё 15 минут."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-013",
+    "title": "Борщ домашний",
+    "category": "lunch",
+    "time_min": 80,
+    "cost_level": "medium",
+    "servings": 5,
+    "ingredients": [
+      {"product": "beef", "amount": 400, "unit": "г", "optional": false},
+      {"product": "beetroot", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "cabbage", "amount": 250, "unit": "г", "optional": false},
+      {"product": "potato", "amount": 3, "unit": "шт", "optional": false},
+      {"product": "carrot", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "tomato_paste", "amount": 2, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ст. л.", "optional": false}
+    ],
+    "steps": [
+      "Сварите бульон из говядины в течение 50 минут.",
+      "Добавьте нарезанный картофель и нашинкованную капусту.",
+      "Обжарьте натёртую свёклу, морковь и лук с томатной пастой, переложите в кастрюлю и варите 10 минут."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-014",
+    "title": "Щи из свежей капусты",
+    "category": "lunch",
+    "time_min": 55,
+    "cost_level": "low",
+    "servings": 4,
+    "ingredients": [
+      {"product": "cabbage", "amount": 300, "unit": "г", "optional": false},
+      {"product": "potato", "amount": 3, "unit": "шт", "optional": false},
+      {"product": "carrot", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "tomato_paste", "amount": 1, "unit": "ст. л.", "optional": true},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "В кипящую воду или бульон положите нарезанный картофель и капусту.",
+      "Пассеруйте лук и морковь с томатной пастой.",
+      "Соедините овощи в кастрюле, посолите и варите до мягкости капусты."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-015",
+    "title": "Суп-пюре из чечевицы",
+    "category": "lunch",
+    "time_min": 35,
+    "cost_level": "low",
+    "servings": 3,
+    "ingredients": [
+      {"product": "lentils", "amount": 200, "unit": "г", "optional": false},
+      {"product": "carrot", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "sunflower_oil", "amount": 1, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Обжарьте нарезанные лук и морковь в кастрюле.",
+      "Добавьте промытую красную чечевицу и залейте 1 л воды.",
+      "Варите 20 минут до разваривания чечевицы, посолите и разомните."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-016",
+    "title": "Котлеты из мясного фарша",
+    "category": "dinner",
+    "time_min": 40,
+    "cost_level": "medium",
+    "servings": 4,
+    "ingredients": [
+      {"product": "minced_meat", "amount": 500, "unit": "г", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "bread", "amount": 2, "unit": "ломтика", "optional": false},
+      {"product": "milk", "amount": 50, "unit": "мл", "optional": false},
+      {"product": "egg", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Размочите хлеб в молоке и смешайте с фаршем, измельчённым луком, яйцом и солью.",
+      "Сформируйте котлеты.",
+      "Обжарьте на сковороде с двух сторон и доведите под крышкой 10 минут."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит глютен, молоко и яйца. Фарш прожаривайте полностью.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-017",
+    "title": "Тушёная капуста с сосисками",
+    "category": "dinner",
+    "time_min": 35,
+    "cost_level": "low",
+    "servings": 3,
+    "ingredients": [
+      {"product": "cabbage", "amount": 500, "unit": "г", "optional": false},
+      {"product": "sausage", "amount": 200, "unit": "г", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "tomato_paste", "amount": 1, "unit": "ст. л.", "optional": false},
+      {"product": "sunflower_oil", "amount": 2, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Нашинкуйте капусту и обжарьте с луком на сковороде.",
+      "Добавьте томатную пасту, немного воды и тушите под крышкой 20 минут.",
+      "Добавьте нарезанные сосиски и прогрейте ещё 5–7 минут."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-018",
+    "title": "Запечённое филе рыбы с лимоном",
+    "category": "dinner",
+    "time_min": 30,
+    "cost_level": "medium",
+    "servings": 2,
+    "ingredients": [
+      {"product": "fish_fillet", "amount": 400, "unit": "г", "optional": false},
+      {"product": "lemon", "amount": 0.5, "unit": "шт", "optional": false},
+      {"product": "sunflower_oil", "amount": 1, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Посолите филе рыбы и сбрызните соком лимона.",
+      "Смажьте форму маслом и выложите рыбу.",
+      "Запекайте при 180 °C в течение 20 минут."
+    ],
+    "diet_tags": [],
+    "warning": "Рыба — аллерген. Проверьте филе на мелкие кости.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-019",
+    "title": "Жареный картофель с грибами и луком",
+    "category": "dinner",
+    "time_min": 35,
+    "cost_level": "low",
+    "servings": 3,
+    "ingredients": [
+      {"product": "potato", "amount": 500, "unit": "г", "optional": false},
+      {"product": "mushrooms", "amount": 200, "unit": "г", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "sunflower_oil", "amount": 3, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Обжарьте нарезанные шампиньоны с луком до испарения влаги.",
+      "Добавьте нарезанный ломтиками картофель и жарьте на среднем огне 20 минут.",
+      "Посолите в конце приготовления."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-020",
+    "title": "Овощное рагу с кабачком",
+    "category": "dinner",
+    "time_min": 35,
+    "cost_level": "low",
+    "servings": 3,
+    "ingredients": [
+      {"product": "zucchini", "amount": 300, "unit": "г", "optional": false},
+      {"product": "potato", "amount": 300, "unit": "г", "optional": false},
+      {"product": "carrot", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "bell_pepper", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "tomato", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Нарежьте все овощи кубиками.",
+      "Тушите картофель и морковь под крышкой 15 минут с небольшим количеством воды.",
+      "Добавьте кабачок, перец и помидоры, тушите ещё 15 минут."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-021",
+    "title": "Салат из свежих огурцов и помидоров",
+    "category": "snack",
+    "time_min": 10,
+    "cost_level": "low",
+    "servings": 2,
+    "ingredients": [
+      {"product": "tomato", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "cucumber", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "onion", "amount": 0.5, "unit": "шт", "optional": true},
+      {"product": "sunflower_oil", "amount": 1, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "щепотка", "optional": false}
+    ],
+    "steps": [
+      "Нарежьте помидоры, огурцы и лук.",
+      "Посолите, заправьте подсолнечным маслом и перемешайте перед подачей."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-022",
+    "title": "Винегрет классический",
+    "category": "snack",
+    "time_min": 60,
+    "cost_level": "low",
+    "servings": 4,
+    "ingredients": [
+      {"product": "beetroot", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "potato", "amount": 3, "unit": "шт", "optional": false},
+      {"product": "carrot", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "sunflower_oil", "amount": 2, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Отварите свёклу, картофель и морковь до готовности и остудите.",
+      "Очистите овощи и нарежьте мелкими кубиками.",
+      "Добавьте мелко нарезанный лук, посолите и заправьте маслом."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-023",
+    "title": "Салат с консервированным тунцом и яйцом",
+    "category": "snack",
+    "time_min": 15,
+    "cost_level": "medium",
+    "servings": 2,
+    "ingredients": [
+      {"product": "canned_tuna", "amount": 150, "unit": "г", "optional": false},
+      {"product": "egg", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "cucumber", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "yogurt", "amount": 2, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "щепотка", "optional": false}
+    ],
+    "steps": [
+      "Отварите яйца вкрутую, остудите и нарежьте кубиками.",
+      "Разомните тунец вилкой, добавьте нарезанный огурец и яйца.",
+      "Заправьте несладким йогуртом и перемешайте."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит рыбу, яйца и молоко.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-024",
+    "title": "Шарлотка с яблоками",
+    "category": "dessert",
+    "time_min": 45,
+    "cost_level": "low",
+    "servings": 6,
+    "ingredients": [
+      {"product": "apple", "amount": 3, "unit": "шт", "optional": false},
+      {"product": "egg", "amount": 3, "unit": "шт", "optional": false},
+      {"product": "sugar", "amount": 150, "unit": "г", "optional": false},
+      {"product": "flour", "amount": 150, "unit": "г", "optional": false},
+      {"product": "baking_powder", "amount": 0.5, "unit": "ч. л.", "optional": true}
+    ],
+    "steps": [
+      "Взбейте яйца с сахаром до пышной светлой массы.",
+      "Аккуратно вмешайте просеянную муку с разрыхлителем.",
+      "Выложите нарезанные яблоки в форму, залейте тестом и выпекайте 30–35 минут при 180 °C."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит яйца и глютен.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-025",
+    "title": "Творожная запеканка",
+    "category": "dessert",
+    "time_min": 45,
+    "cost_level": "medium",
+    "servings": 4,
+    "ingredients": [
+      {"product": "cottage_cheese", "amount": 400, "unit": "г", "optional": false},
+      {"product": "egg", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "semolina", "amount": 3, "unit": "ст. л.", "optional": false},
+      {"product": "sugar", "amount": 3, "unit": "ст. л.", "optional": false},
+      {"product": "sour_cream", "amount": 2, "unit": "ст. л.", "optional": false}
+    ],
+    "steps": [
+      "Смешайте творог, яйца, сахар, сметану и манку.",
+      "Оставьте массу на 15 минут для набухания манки.",
+      "Выложите в форму и запекайте при 180 °C около 30 минут."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит молоко, яйца и глютен.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-026",
+    "title": "Банановые панкейки без сахара",
+    "category": "dessert",
+    "time_min": 20,
+    "cost_level": "low",
+    "servings": 2,
+    "ingredients": [
+      {"product": "banana", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "egg", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "flour", "amount": 4, "unit": "ст. л.", "optional": false},
+      {"product": "baking_powder", "amount": 0.5, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Разомните спелые бананы вилкой в пюре и смешайте с яйцами.",
+      "Добавьте муку и разрыхлитель, перемешайте.",
+      "Жарьте на сухой антипригарной сковороде на слабом огне."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит яйца и глютен.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-027",
+    "title": "Горячее какао на молоке",
+    "category": "drink",
+    "time_min": 10,
+    "cost_level": "low",
+    "servings": 2,
+    "ingredients": [
+      {"product": "milk", "amount": 400, "unit": "мл", "optional": false},
+      {"product": "cocoa_powder", "amount": 2, "unit": "ст. л.", "optional": false},
+      {"product": "sugar", "amount": 2, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Смешайте какао-порошок и сахар с парой ложек тёплого молока до однородности.",
+      "Влейте оставшееся молоко и доведите до кипения при помешивании."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит молоко.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-028",
+    "title": "Чай с лимоном и мёдом",
+    "category": "drink",
+    "time_min": 7,
+    "cost_level": "low",
+    "servings": 1,
+    "ingredients": [
+      {"product": "black_tea", "amount": 1, "unit": "ч. л.", "optional": false},
+      {"product": "lemon", "amount": 1, "unit": "ломтик", "optional": false},
+      {"product": "honey", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Заварите чёрный чай горячей водой и дайте настояться 4–5 минут.",
+      "Когда чай немного остынет, добавьте ломтик лимона и мёд."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
     "id": "RCP-090",
     "title": "Пирог «на глаз»",
     "category": "dessert",
@@ -158,6 +688,25 @@
     ],
     "steps": [
       "Смешайте всё и выпекайте."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": true,
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "RCP-091",
+    "title": "Суп из чего придётся без пропорций",
+    "category": "lunch",
+    "time_min": 40,
+    "cost_level": "low",
+    "servings": 2,
+    "ingredients": [
+      {"product": "potato", "amount": 1, "unit": "г", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "г", "optional": false}
+    ],
+    "steps": [
+      "Сварите всё вместе."
     ],
     "diet_tags": [],
     "warning": null,

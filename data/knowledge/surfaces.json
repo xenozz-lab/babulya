@@ -3,54 +3,70 @@
     "id": "marble",
     "name": "Мрамор",
     "synonyms": ["мраморная столешница", "натуральный камень"],
-    "sensitive_to": ["acid"]
+    "sensitive_to": ["acid"],
+    "source_id": "SRC-05"
   },
   {
     "id": "glass_ceramic",
     "name": "Стеклокерамика",
     "synonyms": ["стеклокерамическая плита", "плита"],
-    "sensitive_to": ["abrasive"]
+    "sensitive_to": ["abrasive"],
+    "source_id": "SRC-05"
   },
   {
     "id": "stainless_steel",
     "name": "Нержавеющая сталь",
     "synonyms": ["нержавейка"],
-    "sensitive_to": []
+    "sensitive_to": [],
+    "source_id": "SRC-05"
   },
   {
     "id": "plastic",
     "name": "Пластик",
     "synonyms": ["пластмасса"],
-    "sensitive_to": ["solvent"]
+    "sensitive_to": ["solvent"],
+    "source_id": "SRC-05"
   },
   {
     "id": "glass",
     "name": "Стекло",
     "synonyms": ["окно", "окна", "зеркало"],
-    "sensitive_to": []
+    "sensitive_to": [],
+    "source_id": "SRC-05"
   },
   {
     "id": "tile",
     "name": "Кафель",
     "synonyms": ["плитка", "кафельная плитка"],
-    "sensitive_to": []
+    "sensitive_to": [],
+    "source_id": "SRC-05"
   },
   {
     "id": "nonstick_pan",
     "name": "Антипригарное покрытие",
     "synonyms": ["тефлон", "антипригарная сковорода"],
-    "sensitive_to": ["abrasive"]
+    "sensitive_to": ["abrasive"],
+    "source_id": "SRC-05"
   },
   {
     "id": "acrylic_bath",
     "name": "Акриловая ванна",
     "synonyms": ["акрил"],
-    "sensitive_to": ["abrasive"]
+    "sensitive_to": ["abrasive"],
+    "source_id": "SRC-05"
   },
   {
     "id": "laminate",
     "name": "Ламинат",
     "synonyms": ["ламинированный пол"],
-    "sensitive_to": []
+    "sensitive_to": [],
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "wood",
+    "name": "Дерево",
+    "synonyms": ["деревянная поверхность", "паркет"],
+    "sensitive_to": ["solvent", "chlorine"],
+    "source_id": "SRC-05"
   }
 ]
