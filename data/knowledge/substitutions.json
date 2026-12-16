@@ -1,0 +1,202 @@
+[
+  {
+    "id": "SUB-001",
+    "kind": "agent",
+    "from": "citric_acid",
+    "to": "vinegar_9",
+    "context": "cleaning",
+    "ratio": "1 ч. л. лимонной кислоты на 100 мл уксуса 9%",
+    "conditions": "подходит для удаления накипи и известкового налёта, кроме мрамора",
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "SUB-002",
+    "kind": "agent",
+    "from": "vinegar_9",
+    "to": "citric_acid",
+    "context": "cleaning",
+    "ratio": "100 мл уксуса на 1 ч. л. лимонной кислоты в воде",
+    "conditions": "подходит для чистки чайника и кафеля без резкого запаха",
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "SUB-003",
+    "kind": "product",
+    "from": "egg",
+    "to": "banana",
+    "context": "baking",
+    "ratio": "1 яйцо на половину спелого банана",
+    "conditions": "подходит для блинов, оладий и кексов",
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-004",
+    "kind": "product",
+    "from": "milk",
+    "to": "oat_drink",
+    "context": "baking",
+    "ratio": "1 к 1",
+    "conditions": "для безлактозной выпечки и блинов",
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-005",
+    "kind": "product",
+    "from": "butter",
+    "to": "sunflower_oil",
+    "context": "baking",
+    "ratio": "100 г сливочного масла на 80 мл растительного",
+    "conditions": "подходит для кексов и постного теста",
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-006",
+    "kind": "product",
+    "from": "milk",
+    "to": "oat_drink",
+    "context": "cooking",
+    "ratio": "1 к 1",
+    "conditions": "для каш и соусов",
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-007",
+    "kind": "agent",
+    "from": "dish_soap",
+    "to": "mustard_powder",
+    "context": "cleaning",
+    "ratio": "1 ст. л. порошка на тёплую воду",
+    "conditions": "хорошо обезжиривает посуду в горячей воде",
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "SUB-008",
+    "kind": "agent",
+    "from": "dish_soap",
+    "to": "baking_soda",
+    "context": "cleaning",
+    "ratio": null,
+    "conditions": "для чистки чашек от чайного налёта, не для тефлона",
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "SUB-009",
+    "kind": "agent",
+    "from": "chlorine_bleach",
+    "to": "oxygen_bleach",
+    "context": "cleaning",
+    "ratio": null,
+    "conditions": "безопаснее для цветных тканей и не имеет резкого запаха хлора",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "SUB-010",
+    "kind": "agent",
+    "from": "scouring_powder",
+    "to": "baking_soda",
+    "context": "cleaning",
+    "ratio": null,
+    "conditions": "мягко очищает нагар без сильных царапин",
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "SUB-011",
+    "kind": "agent",
+    "from": "dish_soap",
+    "to": "liquid_soap",
+    "context": "cleaning",
+    "ratio": "1 к 1",
+    "conditions": "для мытья столешниц, фасадов и полов",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "SUB-012",
+    "kind": "agent",
+    "from": "laundry_soap",
+    "to": "liquid_soap",
+    "context": "cleaning",
+    "ratio": null,
+    "conditions": "для влажной уборки гладких поверхностей",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "SUB-013",
+    "kind": "agent",
+    "from": "baking_soda",
+    "to": "soda_ash",
+    "context": "cleaning",
+    "ratio": null,
+    "conditions": "для сильных жировых загрязнений и замачивания, работать в перчатках",
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "SUB-014",
+    "kind": "agent",
+    "from": "alcohol_70",
+    "to": "vinegar_9",
+    "context": "cleaning",
+    "ratio": "1 к 1 в разбавленном виде",
+    "conditions": "для мытья стёкол и зеркал без разводов",
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "SUB-015",
+    "kind": "product",
+    "from": "yogurt",
+    "to": "milk",
+    "context": "baking",
+    "ratio": "1 к 1",
+    "conditions": "для теста на оладьи и пироги",
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-016",
+    "kind": "product",
+    "from": "sugar",
+    "to": "banana",
+    "context": "baking",
+    "ratio": "50 г сахара на 1 спелый банан",
+    "conditions": "для сладкой выпечки и каш",
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-017",
+    "kind": "product",
+    "from": "butter",
+    "to": "sunflower_oil",
+    "context": "cooking",
+    "ratio": "1 к 1",
+    "conditions": "для жарки овощей и мяса",
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-018",
+    "kind": "product",
+    "from": "potato",
+    "to": "rice",
+    "context": "cooking",
+    "ratio": null,
+    "conditions": "в качестве сытного гарнира или заправки в суп",
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-019",
+    "kind": "product",
+    "from": "buckwheat",
+    "to": "rice",
+    "context": "cooking",
+    "ratio": "1 к 1",
+    "conditions": "в качестве гарнира к курице и овощам",
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-020",
+    "kind": "product",
+    "from": "pasta",
+    "to": "buckwheat",
+    "context": "cooking",
+    "ratio": null,
+    "conditions": "безглютеновый гарнир к сыру и овощам",
+    "source_id": "SRC-02"
+  }
+]

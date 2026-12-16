@@ -1,0 +1,162 @@
+[
+  {
+    "id": "vinegar_9",
+    "name": "Уксус 9%",
+    "synonyms": ["уксус", "уксус столовый"],
+    "type": "acid",
+    "hazard_notes": "Не смешивать с хлорсодержащими средствами и перекисью.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "citric_acid",
+    "name": "Лимонная кислота",
+    "synonyms": ["лимонная", "лимонка"],
+    "type": "acid",
+    "hazard_notes": "Не смешивать с хлорсодержащими средствами.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "baking_soda",
+    "name": "Пищевая сода",
+    "synonyms": ["сода", "питьевая сода"],
+    "type": "alkali",
+    "hazard_notes": "",
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "chlorine_bleach",
+    "name": "Белизна",
+    "synonyms": ["хлорка", "отбеливатель", "хлорный отбеливатель"],
+    "type": "chlorine",
+    "hazard_notes": "Не смешивать с кислотами, аммиаком и спиртом.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "ammonia",
+    "name": "Нашатырный спирт",
+    "synonyms": ["аммиак", "нашатырь"],
+    "type": "ammonia",
+    "hazard_notes": "Не смешивать с хлорсодержащими средствами.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "hydrogen_peroxide",
+    "name": "Перекись водорода",
+    "synonyms": ["перекись"],
+    "type": "peroxide",
+    "hazard_notes": "Не смешивать с уксусом.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "dish_soap",
+    "name": "Средство для посуды",
+    "synonyms": ["моющее средство", "мыло для посуды", "фейри"],
+    "type": "neutral",
+    "hazard_notes": "",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "alcohol_70",
+    "name": "Спирт 70%",
+    "synonyms": ["спирт", "медицинский спирт"],
+    "type": "alcohol",
+    "hazard_notes": "Не смешивать с хлорсодержащими средствами.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "scouring_powder",
+    "name": "Абразивный порошок",
+    "synonyms": ["чистящий порошок", "комет"],
+    "type": "abrasive",
+    "hazard_notes": "Царапает мягкие поверхности.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "drain_cleaner",
+    "name": "Средство для прочистки труб",
+    "synonyms": ["крот", "для труб"],
+    "type": "drain_cleaner",
+    "hazard_notes": "Не смешивать с другими средствами.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "laundry_soap",
+    "name": "Хозяйственное мыло",
+    "synonyms": ["мыло хозяйственное", "мыло 72%"],
+    "type": "alkali",
+    "hazard_notes": "",
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "soda_ash",
+    "name": "Кальцинированная сода",
+    "synonyms": ["сода кальцинированная"],
+    "type": "alkali",
+    "hazard_notes": "Работать в перчатках, раздражает кожу.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "oxygen_bleach",
+    "name": "Кислородный отбеливатель",
+    "synonyms": ["перкарбонат натрия", "пятновыводитель кислородный"],
+    "type": "peroxide",
+    "hazard_notes": "Не смешивать с хлорными отбеливателями.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "enzyme_detergent",
+    "name": "Энзимный порошок для стирки",
+    "synonyms": ["порошок с энзимами", "биопорошок"],
+    "type": "enzyme",
+    "hazard_notes": "Не применять при температуре выше 40 °C, энзимы разрушаются.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "acetone_solvent",
+    "name": "Ацетон",
+    "synonyms": ["растворитель", "жидкость для снятия лака"],
+    "type": "solvent",
+    "hazard_notes": "Легко воспламеняется и растворяет пластик.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "white_spirit",
+    "name": "Уайт-спирит",
+    "synonyms": ["уайт спирит", "обезжириватель"],
+    "type": "solvent",
+    "hazard_notes": "Работать в проветриваемом помещении, беречь от огня.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "melamine_sponge",
+    "name": "Меламиновая губка",
+    "synonyms": ["меламинка"],
+    "type": "abrasive",
+    "hazard_notes": "Действует как мелкий абразив, не использовать для посуды.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "mustard_powder",
+    "name": "Горчичный порошок",
+    "synonyms": ["сухая горчица", "горчица"],
+    "type": "neutral",
+    "hazard_notes": "",
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "liquid_soap",
+    "name": "Жидкое мыло",
+    "synonyms": ["мыльный раствор"],
+    "type": "neutral",
+    "hazard_notes": "",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "oxalic_acid_cleaner",
+    "name": "Средство от ржавчины с щавелевой кислотой",
+    "synonyms": ["средство от ржавчины", "щавелевая кислота"],
+    "type": "acid",
+    "hazard_notes": "Не смешивать с хлорсодержащими средствами, работать в перчатках.",
+    "source_id": "SRC-04"
+  }
+]

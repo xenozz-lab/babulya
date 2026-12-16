@@ -1,0 +1,137 @@
+[
+  {
+    "id": "INC-001",
+    "kind": "agent-agent",
+    "a": "type:chlorine",
+    "b": "type:acid",
+    "severity": "danger",
+    "reason": "При смешивании хлорсодержащих средств с кислотами выделяется ядовитый хлор.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-002",
+    "kind": "agent-agent",
+    "a": "type:chlorine",
+    "b": "type:ammonia",
+    "severity": "danger",
+    "reason": "Хлор с нашатырным спиртом образует токсичные хлорамины.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-003",
+    "kind": "agent-agent",
+    "a": "type:chlorine",
+    "b": "type:alcohol",
+    "severity": "danger",
+    "reason": "Хлор со спиртом образует токсичные соединения.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-004",
+    "kind": "agent-agent",
+    "a": "hydrogen_peroxide",
+    "b": "vinegar_9",
+    "severity": "danger",
+    "reason": "Перекись с уксусом образует надуксусную кислоту: она раздражает кожу и глаза.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-005",
+    "kind": "agent-agent",
+    "a": "type:drain_cleaner",
+    "b": "type:drain_cleaner",
+    "severity": "danger",
+    "reason": "Разные средства для труб вместе дают бурную реакцию и разбрызгивание.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-006",
+    "kind": "agent-surface",
+    "a": "type:acid",
+    "b": "marble",
+    "severity": "warning",
+    "reason": "Кислоты разрушают мрамор и натуральный камень.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "INC-007",
+    "kind": "agent-surface",
+    "a": "type:abrasive",
+    "b": "glass_ceramic",
+    "severity": "warning",
+    "reason": "Абразивы царапают стеклокерамику.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "INC-008",
+    "kind": "agent-surface",
+    "a": "type:abrasive",
+    "b": "nonstick_pan",
+    "severity": "warning",
+    "reason": "Абразивы портят антипригарное покрытие.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "INC-009",
+    "kind": "agent-surface",
+    "a": "type:abrasive",
+    "b": "acrylic_bath",
+    "severity": "warning",
+    "reason": "Абразивы царапают акрил.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "INC-010",
+    "kind": "agent-agent",
+    "a": "type:chlorine",
+    "b": "type:peroxide",
+    "severity": "danger",
+    "reason": "Хлорный и кислородный отбеливатели вместе вызывают бурное выделение газов и теряют эффективность.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-011",
+    "kind": "agent-agent",
+    "a": "type:drain_cleaner",
+    "b": "type:acid",
+    "severity": "danger",
+    "reason": "Щелочное средство для труб при контакте с кислотой бурно вскипает и разбрызгивается.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-012",
+    "kind": "agent-agent",
+    "a": "type:drain_cleaner",
+    "b": "type:chlorine",
+    "severity": "danger",
+    "reason": "Смешивание средства для прочистки труб с белизной выделяет токсичные пары.",
+    "source_id": "SRC-04"
+  },
+  {
+    "id": "INC-013",
+    "kind": "agent-surface",
+    "a": "type:solvent",
+    "b": "plastic",
+    "severity": "warning",
+    "reason": "Растворители разъедают и мутят пластиковые поверхности.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "INC-014",
+    "kind": "agent-surface",
+    "a": "type:solvent",
+    "b": "wood",
+    "severity": "warning",
+    "reason": "Растворители снимают лак и повреждают деревянные поверхности.",
+    "source_id": "SRC-05"
+  },
+  {
+    "id": "INC-015",
+    "kind": "agent-surface",
+    "a": "type:chlorine",
+    "b": "wood",
+    "severity": "warning",
+    "reason": "Хлорсодержащие средства обесцвечивают и портят древесину.",
+    "source_id": "SRC-05"
+  }
+]
