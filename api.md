@@ -29,7 +29,7 @@ API обеспечивает взаимодействие интерфейса �
   "db_loaded": true,
   "cards": 2,
   "knowledge_version": "<SHA-256 файлов базы или null>",
-  "app_version": "0.1.0"
+  "app_version": "0.2.0"
 }
 ```
 

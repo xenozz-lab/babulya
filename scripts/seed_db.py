@@ -10,17 +10,20 @@ sys.path.insert(0, str(ROOT_DIR))
 from granny.config import ConfigError, load_settings
 from granny.db.loader import KnowledgeLoadError, seed_database
 
+DEMO_DIR = ROOT_DIR / "data" / "demo"
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Загрузка базы знаний в SQLite")
     parser.add_argument("--dir", type=Path, help="папка с JSON (по умолчанию из config.json)")
+    parser.add_argument("--demo", action="store_true", help="загрузить демо-данные из data/demo")
     args = parser.parse_args()
     try:
         settings = load_settings()
         stats = seed_database(
             db_path=settings.db_path,
             schema_path=ROOT_DIR / "granny" / "db" / "schema.sql",
-            knowledge_dir=args.dir or settings.knowledge_dir,
+            knowledge_dir=DEMO_DIR if args.demo else (args.dir or settings.knowledge_dir),
             sources_md_path=ROOT_DIR / "data" / "SOURCES.md",
         )
         print(

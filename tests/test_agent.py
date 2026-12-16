@@ -44,16 +44,27 @@ def test_synonym_links_to_card_by_id(agent: Agent) -> None:
     assert answer.entities[0]["id"] == "citric_acid"
 
 
-def test_missing_required_agent_excludes_card(agent: Agent) -> None:
+def test_missing_required_agent_uses_substitution(agent: Agent) -> None:
     assert agent.ask("накипь чайник", "s3").source == "base"
-    assert agent.ask("нет лимонная кислота, накипь чайник", "s4").source == "unknown"
+    answer = agent.ask("нет лимонная кислота, накипь чайник", "s4")
+    assert answer.source == "base"
+    assert answer.status == "substitute"
+    assert answer.substitutions[0]["id"] == "SUB-001"
+    assert "Вместо" in answer.text and "#SUB-001" in answer.text
+
+
+def test_missing_agent_without_substitution_is_unknown(agent: Agent) -> None:
+    # у уксуса замены в мини-базе нет, а карточка требует лимонную кислоту и подмену исключили
+    answer = agent.ask("нет лимонная кислота, нет уксус, накипь чайник", "s4b")
+    assert answer.source == "unknown"
+    assert answer.suggestions
 
 
 def test_constraints_persist_in_session_and_reset(agent: Agent) -> None:
     agent.ask("нет лимонная кислота", "s5")
-    assert agent.ask("накипь чайник", "s5").source == "unknown"
+    assert agent.ask("накипь чайник", "s5").status == "substitute"
     agent.reset_session("s5")
-    assert agent.ask("накипь чайник", "s5").source == "base"
+    assert agent.ask("накипь чайник", "s5").status in (None, "unknown")
 
 
 def test_trap_gives_unknown(agent: Agent) -> None:

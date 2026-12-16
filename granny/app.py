@@ -10,9 +10,10 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from granny import __version__
-from granny.api import ask, health, tips
+from granny.api import ask, favorites, health, history, inventory, recipes, stats, tips
 from granny.config import Settings, load_settings
 from granny.core.agent import Agent
+from granny.core.journal import Journal
 from granny.db.repository import DatabaseNotReadyError, Repository
 
 logger = logging.getLogger("granny")
@@ -28,10 +29,12 @@ def create_app(settings: Settings | None = None, config_path: Path | None = None
     app = FastAPI(title="ИИ-бабушка", version=__version__)
     app.state.settings = settings
     app.state.repository = Repository(settings.db_path)
-    app.state.agent = Agent(settings, app.state.repository)
+    app.state.agent = Agent(settings, app.state.repository, journal=Journal(settings.log_path))
     app.include_router(health.router)
     app.include_router(ask.router)
     app.include_router(tips.router)
+    for module in (recipes, inventory, favorites, history, stats):
+        app.include_router(module.router)
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
     @app.exception_handler(DatabaseNotReadyError)
