@@ -3,20 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ИИ-бабушка</title>
-<link rel="stylesheet" href="/static/chat.css">
+<meta name="color-scheme" content="light dark">
+<title>ИИ-бабушка — домашний помощник</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-<header>
-  <h1>ИИ-бабушка</h1>
-  <p>Спросите про уборку, хранение, готовку или экономию.</p>
-</header>
-<main id="log" aria-live="polite"></main>
-<form id="form">
-  <input id="question" aria-label="Ваш вопрос" placeholder="Как убрать запах из холодильника?" maxlength="500" autocomplete="off" required>
-  <button>Спросить</button>
-  <button type="button" id="reset">Новый диалог</button>
-</form>
-<script src="/static/chat.js"></script>
+<a class="skip" href="#view">К содержимому</a>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="#/chat" aria-label="ИИ-бабушка, на главную">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="steam" d="M17 11c-2 2 2 4 0 6M24 9c-2 2 2 4 0 6M31 11c-2 2 2 4 0 6"/>
+        <path class="pot" d="M8 21h32l-2.2 15a5 5 0 0 1-5 4.2H15.2a5 5 0 0 1-5-4.2z"/>
+        <path class="lid" d="M6 21h36"/>
+        <path class="handle" d="M8 25H4.5M40 25h3.5"/>
+        <path class="heart" d="M24 35.5l-4.2-4a2.6 2.6 0 0 1 3.7-3.6l.5.5.5-.5a2.6 2.6 0 0 1 3.7 3.6z"/>
+      </svg>
+      <span class="brand-text"><strong>ИИ-бабушка</strong><small>домашний помощник без интернета</small></span>
+    </a>
+    <div id="mode" class="mode" hidden></div>
+  </header>
+  <nav id="nav" class="nav" aria-label="Разделы"></nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<dialog id="dialog"></dialog>
+<script src="/static/app.js"></script>
 </body>
 </html>

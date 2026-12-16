@@ -1,8 +1,12 @@
-"""Общие фикстуры: лёгкий нормализатор без pymorphy3 для проверки логики."""
+"""Общие фикстуры: лёгкий нормализатор без pymorphy3 и демо-база для API."""
 
+import dataclasses
 import re
+from pathlib import Path
 
 import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
 
 LEMMAS = {
     "молока": "молоко", "яиц": "яйцо", "яйца": "яйцо", "орехи": "орех", "орехов": "орех",
@@ -24,3 +28,20 @@ class FakeNormalizer:
 @pytest.fixture
 def fake_normalizer() -> FakeNormalizer:
     return FakeNormalizer()
+
+
+@pytest.fixture
+def demo_client(tmp_path: Path):
+    """Приложение на демо-базе (data/demo) во временной папке."""
+    from fastapi.testclient import TestClient
+
+    from granny.app import create_app
+    from granny.config import load_settings
+    from granny.db.loader import seed_database
+
+    db = tmp_path / "granny.db"
+    seed_database(db, ROOT / "granny" / "db" / "schema.sql", ROOT / "data" / "demo", tmp_path / "S.md")
+    settings = dataclasses.replace(
+        load_settings(), db_path=db, log_path=tmp_path / "out" / "agent_log.jsonl"
+    )
+    return TestClient(create_app(settings))

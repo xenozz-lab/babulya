@@ -1,0 +1,340 @@
+[
+  {
+    "id": "egg",
+    "name": "Яйцо",
+    "synonyms": [
+      "яйца",
+      "яйцо куриное"
+    ],
+    "category": "dairy_eggs",
+    "allergens": [
+      "egg"
+    ],
+    "storage_place": "холодильник",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "milk",
+    "name": "Молоко",
+    "synonyms": [
+      "молоко коровье"
+    ],
+    "category": "dairy_eggs",
+    "allergens": [
+      "milk"
+    ],
+    "storage_place": "холодильник",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "butter",
+    "name": "Масло сливочное",
+    "synonyms": [
+      "сливочное масло",
+      "масло"
+    ],
+    "category": "dairy_eggs",
+    "allergens": [
+      "milk"
+    ],
+    "storage_place": "холодильник",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "cheese",
+    "name": "Сыр",
+    "synonyms": [
+      "твёрдый сыр"
+    ],
+    "category": "dairy_eggs",
+    "allergens": [
+      "milk"
+    ],
+    "storage_place": "холодильник",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "yogurt",
+    "name": "Йогурт",
+    "synonyms": [
+      "кефир"
+    ],
+    "category": "dairy_eggs",
+    "allergens": [
+      "milk"
+    ],
+    "storage_place": "холодильник",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "oat_drink",
+    "name": "Овсяный напиток",
+    "synonyms": [
+      "овсяное молоко"
+    ],
+    "category": "drinks",
+    "allergens": [],
+    "storage_place": "кладовая",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "flour",
+    "name": "Мука",
+    "synonyms": [
+      "мука пшеничная"
+    ],
+    "category": "grain",
+    "allergens": [
+      "gluten"
+    ],
+    "storage_place": "кладовая",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "sugar",
+    "name": "Сахар",
+    "synonyms": [
+      "сахарный песок"
+    ],
+    "category": "grain",
+    "allergens": [],
+    "storage_place": "кладовая",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "salt",
+    "name": "Соль",
+    "synonyms": [
+      "поваренная соль"
+    ],
+    "category": "spices",
+    "allergens": [],
+    "storage_place": "кладовая",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "sunflower_oil",
+    "name": "Масло подсолнечное",
+    "synonyms": [
+      "растительное масло",
+      "подсолнечное масло"
+    ],
+    "category": "oils",
+    "allergens": [],
+    "storage_place": "кладовая",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "rice",
+    "name": "Рис",
+    "synonyms": [
+      "рис круглый"
+    ],
+    "category": "grain",
+    "allergens": [],
+    "storage_place": "кладовая",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "buckwheat",
+    "name": "Гречка",
+    "synonyms": [
+      "гречневая крупа"
+    ],
+    "category": "grain",
+    "allergens": [],
+    "storage_place": "кладовая",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "pasta",
+    "name": "Макароны",
+    "synonyms": [
+      "паста",
+      "спагетти"
+    ],
+    "category": "grain",
+    "allergens": [
+      "gluten"
+    ],
+    "storage_place": "кладовая",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "bread",
+    "name": "Хлеб",
+    "synonyms": [
+      "батон",
+      "буханка"
+    ],
+    "category": "bakery",
+    "allergens": [
+      "gluten"
+    ],
+    "storage_place": "хлебница",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "potato",
+    "name": "Картофель",
+    "synonyms": [
+      "картошка"
+    ],
+    "category": "vegetables",
+    "allergens": [],
+    "storage_place": "тёмное прохладное место",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "onion",
+    "name": "Лук",
+    "synonyms": [
+      "лук репчатый"
+    ],
+    "category": "vegetables",
+    "allergens": [],
+    "storage_place": "тёмное прохладное место",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "carrot",
+    "name": "Морковь",
+    "synonyms": [
+      "морковка"
+    ],
+    "category": "vegetables",
+    "allergens": [],
+    "storage_place": "холодильник",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "tomato",
+    "name": "Помидор",
+    "synonyms": [
+      "томат",
+      "помидоры"
+    ],
+    "category": "vegetables",
+    "allergens": [],
+    "storage_place": "комнатная температура",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "cucumber",
+    "name": "Огурец",
+    "synonyms": [
+      "огурцы"
+    ],
+    "category": "vegetables",
+    "allergens": [],
+    "storage_place": "холодильник",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "chicken_breast",
+    "name": "Куриная грудка",
+    "synonyms": [
+      "курица",
+      "курицу",
+      "куриное филе"
+    ],
+    "category": "meat",
+    "allergens": [],
+    "storage_place": "холодильник",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "banana",
+    "name": "Банан",
+    "synonyms": [
+      "бананы"
+    ],
+    "category": "fruit",
+    "allergens": [],
+    "storage_place": "комнатная температура",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "apple",
+    "name": "Яблоко",
+    "synonyms": [
+      "яблоки"
+    ],
+    "category": "fruit",
+    "allergens": [],
+    "storage_place": "холодильник",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "peanut",
+    "name": "Арахис",
+    "synonyms": [
+      "арахисовая паста"
+    ],
+    "category": "nuts",
+    "allergens": [
+      "peanut"
+    ],
+    "storage_place": "кладовая",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "baking_powder",
+    "name": "Разрыхлитель",
+    "synonyms": [
+      "разрыхлитель теста"
+    ],
+    "category": "other",
+    "allergens": [],
+    "storage_place": "кладовая",
+    "shelf_life": "",
+    "storage_notes": "",
+    "source_id": "SRC-DEMO"
+  }
+]

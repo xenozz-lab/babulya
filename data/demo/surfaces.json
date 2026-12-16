@@ -1,0 +1,90 @@
+[
+  {
+    "id": "marble",
+    "name": "Мрамор",
+    "synonyms": [
+      "мраморная столешница",
+      "натуральный камень"
+    ],
+    "sensitive_to": [
+      "acid"
+    ]
+  },
+  {
+    "id": "glass_ceramic",
+    "name": "Стеклокерамика",
+    "synonyms": [
+      "стеклокерамическая плита",
+      "плита"
+    ],
+    "sensitive_to": [
+      "abrasive"
+    ]
+  },
+  {
+    "id": "stainless_steel",
+    "name": "Нержавеющая сталь",
+    "synonyms": [
+      "нержавейка"
+    ],
+    "sensitive_to": []
+  },
+  {
+    "id": "plastic",
+    "name": "Пластик",
+    "synonyms": [
+      "пластмасса"
+    ],
+    "sensitive_to": [
+      "solvent"
+    ]
+  },
+  {
+    "id": "glass",
+    "name": "Стекло",
+    "synonyms": [
+      "окно",
+      "окна",
+      "зеркало"
+    ],
+    "sensitive_to": []
+  },
+  {
+    "id": "tile",
+    "name": "Кафель",
+    "synonyms": [
+      "плитка",
+      "кафельная плитка"
+    ],
+    "sensitive_to": []
+  },
+  {
+    "id": "nonstick_pan",
+    "name": "Антипригарное покрытие",
+    "synonyms": [
+      "тефлон",
+      "антипригарная сковорода"
+    ],
+    "sensitive_to": [
+      "abrasive"
+    ]
+  },
+  {
+    "id": "acrylic_bath",
+    "name": "Акриловая ванна",
+    "synonyms": [
+      "акрил"
+    ],
+    "sensitive_to": [
+      "abrasive"
+    ]
+  },
+  {
+    "id": "laminate",
+    "name": "Ламинат",
+    "synonyms": [
+      "ламинированный пол"
+    ],
+    "sensitive_to": []
+  }
+]
