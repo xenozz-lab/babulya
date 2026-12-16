@@ -36,15 +36,21 @@ class Ranker:
         constraints: Constraints,
         entities: dict[str, Entity],
         text_lemmas: set[str],
+        check_blocked: bool = True,
     ) -> bool:
-        """Карточка нарушает ограничения: исключённое, аллерген, нет нужного, запретное слово."""
-        used = set(tip["products"]) | set(tip["agents_required"])
-        if used & constraints.exclude or used & constraints.missing:
-            return True
-        for product_id in tip["products"]:
-            entity = entities.get(product_id)
-            if entity and constraints.allergens & set(entity.allergens):
+        """Карточка нарушает ограничения: исключённое, аллерген, нет нужного, запретное слово.
+
+        check_blocked=False: исключённые и недостающие средства и продукты не проверяются
+        (их разбирает модуль замен: возможно, найдётся замена).
+        """
+        if check_blocked:
+            used = set(tip["products"]) | set(tip["agents_required"])
+            if used & constraints.exclude or used & constraints.missing:
                 return True
+            for product_id in tip["products"]:
+                entity = entities.get(product_id)
+                if entity and constraints.allergens & set(entity.allergens):
+                    return True
         return bool(constraints.terms & text_lemmas)
 
     def rank(
@@ -55,6 +61,7 @@ class Ranker:
         wanted: list[Entity],
         constraints: Constraints,
         entities: dict[str, Entity],
+        check_blocked: bool = True,
     ) -> list[Candidate]:
         """Карточки выше порога без нарушений ограничений, лучшие первыми."""
         s = self._settings
@@ -62,7 +69,7 @@ class Ranker:
         result = []
         for tip in tips:
             tags, title, body = self._tip_lemmas(tip)
-            if self.violates(tip, constraints, entities, tags | title | body):
+            if self.violates(tip, constraints, entities, tags | title | body, check_blocked):
                 continue
             score = sum(
                 s.tag_weight * (w in tags) + s.title_weight * (w in title) + s.body_weight * (w in body)

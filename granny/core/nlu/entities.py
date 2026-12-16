@@ -6,8 +6,12 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
+
+HAVE_RE = re.compile(r"(?:у меня есть|есть только|у меня только|имеется|в наличии)\s+([^.?!;]+)")
+NOT_EAT_RE = re.compile(r"\bне (?:ем|ела|ем|ест|употребляю|люблю)\s+([^.?!;]+)")
 
 # лемма-триггер -> вид ограничения
 TRIGGERS: dict[str, str] = {
@@ -36,21 +40,23 @@ class Constraints:
     exclude: set[str] = field(default_factory=set)    # id продуктов и средств
     allergens: set[str] = field(default_factory=set)  # коды аллергенов
     missing: set[str] = field(default_factory=set)    # чего нет дома (id)
+    have: set[str] = field(default_factory=set)       # что есть дома по словам пользователя (id)
     terms: set[str] = field(default_factory=set)      # неизвестные слова: «без глютен»
 
     def is_empty(self) -> bool:
-        return not (self.exclude or self.allergens or self.missing or self.terms)
+        return not (self.exclude or self.allergens or self.missing or self.have or self.terms)
 
     def merge(self, other: Constraints) -> None:
         self.exclude |= other.exclude
         self.allergens |= other.allergens
         self.missing |= other.missing
+        self.have |= other.have
         self.terms |= other.terms
 
     def as_dict(self) -> dict[str, list[str]]:
         return {
             "exclude": sorted(self.exclude), "allergens": sorted(self.allergens),
-            "missing": sorted(self.missing), "terms": sorted(self.terms),
+            "missing": sorted(self.missing), "have": sorted(self.have), "terms": sorted(self.terms),
         }
 
 
@@ -93,9 +99,32 @@ class EntityExtractor:
                 i += 1
         return items
 
+    def lemmas_of(self, entity_ids: set[str]) -> set[str]:
+        """Леммы названий и синонимов сущностей (чтобы не искать карточки по исключённому слову)."""
+        result: set[str] = set()
+        for key, entities in self._index.items():
+            if any(e.id in entity_ids for e in entities):
+                result.update(key)
+        return result
+
+    def _ids_in(self, fragment: str) -> list[str]:
+        """id всех сущностей из куска текста (для «у меня есть …» и «не ем …»)."""
+        ids: list[str] = []
+        for item in self._split(self._normalizer.normalize(fragment)):
+            if isinstance(item, Entity) and item.id not in ids:
+                ids.append(item.id)
+        return ids
+
     def extract(self, text: str) -> Extraction:
         items = self._split(self._normalizer.normalize(text))
         constraints = Constraints()
+        lowered = text.lower().replace("ё", "е")
+        for match in HAVE_RE.finditer(lowered):
+            constraints.have.update(self._ids_in(match.group(1)))
+        for match in NOT_EAT_RE.finditer(lowered):
+            for entity_id in self._ids_in(match.group(1)):
+                constraints.exclude.add(entity_id)
+                constraints.allergens.update(self.by_id[entity_id].allergens)
         wanted: list[Entity] = []
         consumed: set[int] = set()
         health = False

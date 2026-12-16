@@ -46,3 +46,35 @@ def test_unknown_source_and_bad_reference(tmp_path: Path) -> None:
 def test_missing_directory(tmp_path: Path) -> None:
     errors, _ = check_base.check_base(tmp_path / "none", tmp_path / "S.md", limits=False)
     assert errors
+
+
+DEMO = ROOT / "data" / "demo"
+
+
+def test_demo_base_ok() -> None:
+    errors, stats = check_base.check_base(DEMO, DEMO / "sources.json", limits=False)
+    assert errors == []
+    assert stats["traps"] >= 3
+
+
+def test_lock_roundtrip_and_mismatch(tmp_path: Path) -> None:
+    from granny.knowledge_hash import write_lock
+
+    base = tmp_path / "knowledge"
+    shutil.copytree(FIXTURE, base)
+    lock = tmp_path / "knowledge.lock"
+    write_lock(base, lock)
+    assert check_base.check_lock(base, lock) == []
+    first = min(base.glob("*.json"))
+    first.write_text(first.read_text(encoding="utf-8") + " ", encoding="utf-8")
+    assert check_base.check_lock(base, lock)
+
+
+def test_broken_reference_is_reported(tmp_path: Path) -> None:
+    base = tmp_path / "knowledge"
+    shutil.copytree(DEMO, base)
+    tips = json.loads((base / "tips.json").read_text(encoding="utf-8"))
+    tips[0]["source_id"] = "SRC-NOPE"
+    (base / "tips.json").write_text(json.dumps(tips, ensure_ascii=False), encoding="utf-8")
+    errors, _ = check_base.check_base(base, base / "sources.json", limits=False)
+    assert errors

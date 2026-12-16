@@ -71,5 +71,5 @@ def test_ask_without_db(tmp_path: Path) -> None:
 
 
 def test_chat_page(client: TestClient) -> None:
-    assert "chat.js" in client.get("/").text
-    assert client.get("/static/chat.js").status_code == 200
+    assert "app.js" in client.get("/").text
+    assert client.get("/static/app.js").status_code == 200

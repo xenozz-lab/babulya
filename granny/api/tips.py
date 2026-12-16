@@ -12,9 +12,16 @@ Section = Literal["recipes", "cleaning", "storage", "economy", "other"]
 
 
 @router.get("")
-def list_tips(request: Request, section: Section | None = None) -> list[dict]:
-    """Список советов без карточек-ловушек."""
-    return request.app.state.repository.list_tips(section)
+def list_tips(request: Request, section: Section | None = None, q: str = "") -> list[dict]:
+    """Список советов без карточек-ловушек; q — поиск по названию, тексту и тегам."""
+    tips = request.app.state.repository.list_tips(section)
+    needle = q.strip().lower().replace("ё", "е")
+    if needle:
+        tips = [
+            t for t in tips
+            if needle in " ".join([t["title"], t["body"], *t["tags"]]).lower().replace("ё", "е")
+        ]
+    return tips
 
 
 @router.get("/{tip_id}")

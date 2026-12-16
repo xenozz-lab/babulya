@@ -2,25 +2,14 @@
 
 from __future__ import annotations
 
-import hashlib
 import sqlite3
 from pathlib import Path
 
 from fastapi import APIRouter, Request
 
+from granny.knowledge_hash import knowledge_hash
+
 router = APIRouter(prefix="/api", tags=["health"])
-
-
-def knowledge_hash(knowledge_dir: Path) -> str | None:
-    """SHA-256 всех JSON-файлов базы знаний (версия базы) или None, если файлов нет."""
-    files = sorted(knowledge_dir.glob("*.json")) if knowledge_dir.is_dir() else []
-    if not files:
-        return None
-    digest = hashlib.sha256()
-    for file in files:
-        digest.update(file.name.encode("utf-8"))
-        digest.update(file.read_bytes())
-    return digest.hexdigest()
 
 
 def count_cards(db_path: Path) -> int | None:
@@ -46,10 +35,15 @@ def health(request: Request) -> dict:
     """Состояние: БД загружена, число карточек, версия базы (хеш)."""
     settings = request.app.state.settings
     cards = count_cards(settings.db_path)
+    mode = "empty"
+    if cards:
+        sources = request.app.state.repository.source_ids()
+        mode = "demo" if any(i.startswith("SRC-DEMO") for i in sources) else "real"
     return {
         "status": "ok",
         "db_loaded": bool(cards),
         "cards": cards or 0,
+        "mode": mode,
         "knowledge_version": knowledge_hash(settings.knowledge_dir),
         "app_version": request.app.version,
     }

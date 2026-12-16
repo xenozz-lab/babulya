@@ -1,0 +1,113 @@
+[
+  {
+    "id": "vinegar_9",
+    "name": "Уксус 9%",
+    "synonyms": [
+      "уксус",
+      "уксус столовый"
+    ],
+    "type": "acid",
+    "hazard_notes": "Не смешивать с хлорсодержащими средствами и перекисью.",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "citric_acid",
+    "name": "Лимонная кислота",
+    "synonyms": [
+      "лимонная",
+      "лимонка"
+    ],
+    "type": "acid",
+    "hazard_notes": "Не смешивать с хлорсодержащими средствами.",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "baking_soda",
+    "name": "Пищевая сода",
+    "synonyms": [
+      "сода",
+      "питьевая сода"
+    ],
+    "type": "alkali",
+    "hazard_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "chlorine_bleach",
+    "name": "Белизна",
+    "synonyms": [
+      "хлорка",
+      "отбеливатель",
+      "хлорный отбеливатель"
+    ],
+    "type": "chlorine",
+    "hazard_notes": "Не смешивать с кислотами, аммиаком и спиртом.",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "ammonia",
+    "name": "Нашатырный спирт",
+    "synonyms": [
+      "аммиак",
+      "нашатырь"
+    ],
+    "type": "ammonia",
+    "hazard_notes": "Не смешивать с хлорсодержащими средствами.",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "hydrogen_peroxide",
+    "name": "Перекись водорода",
+    "synonyms": [
+      "перекись"
+    ],
+    "type": "peroxide",
+    "hazard_notes": "Не смешивать с уксусом.",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "dish_soap",
+    "name": "Средство для посуды",
+    "synonyms": [
+      "моющее средство",
+      "мыло для посуды",
+      "фейри"
+    ],
+    "type": "neutral",
+    "hazard_notes": "",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "alcohol_70",
+    "name": "Спирт 70%",
+    "synonyms": [
+      "спирт",
+      "медицинский спирт"
+    ],
+    "type": "alcohol",
+    "hazard_notes": "Не смешивать с хлорсодержащими средствами.",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "scouring_powder",
+    "name": "Абразивный порошок",
+    "synonyms": [
+      "чистящий порошок",
+      "комет"
+    ],
+    "type": "abrasive",
+    "hazard_notes": "Царапает мягкие поверхности.",
+    "source_id": "SRC-DEMO"
+  },
+  {
+    "id": "drain_cleaner",
+    "name": "Средство для прочистки труб",
+    "synonyms": [
+      "крот",
+      "для труб"
+    ],
+    "type": "drain_cleaner",
+    "hazard_notes": "Не смешивать с другими средствами.",
+    "source_id": "SRC-DEMO"
+  }
+]
