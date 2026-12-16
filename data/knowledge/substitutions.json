@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SUB-001",
+    "kind": "agent",
+    "from": "citric_acid",
+    "to": "vinegar_9",
+    "context": "cleaning",
+    "ratio": null,
+    "conditions": null,
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "SUB-002",
+    "kind": "agent",
+    "from": "vinegar_9",
+    "to": "citric_acid",
+    "context": "cleaning",
+    "ratio": null,
+    "conditions": null,
+    "source_id": "SRC-03"
+  },
+  {
+    "id": "SUB-003",
+    "kind": "product",
+    "from": "egg",
+    "to": "banana",
+    "context": "baking",
+    "ratio": null,
+    "conditions": "подходит для блинов и кексов",
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-004",
+    "kind": "product",
+    "from": "milk",
+    "to": "oat_drink",
+    "context": "baking",
+    "ratio": null,
+    "conditions": null,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-005",
+    "kind": "product",
+    "from": "butter",
+    "to": "sunflower_oil",
+    "context": "baking",
+    "ratio": null,
+    "conditions": null,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "SUB-006",
+    "kind": "product",
+    "from": "milk",
+    "to": "oat_drink",
+    "context": "cooking",
+    "ratio": null,
+    "conditions": null,
+    "source_id": "SRC-02"
+  }
+]

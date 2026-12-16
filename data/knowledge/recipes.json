@@ -1,0 +1,167 @@
+[
+  {
+    "id": "RCP-001",
+    "title": "Омлет",
+    "category": "breakfast",
+    "time_min": 10,
+    "cost_level": "low",
+    "servings": 1,
+    "ingredients": [
+      {"product": "egg", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "milk", "amount": 50, "unit": "мл", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "щепотка", "optional": false},
+      {"product": "sunflower_oil", "amount": 1, "unit": "ст. л.", "optional": true}
+    ],
+    "steps": [
+      "Взбейте яйца с молоком и солью.",
+      "Разогрейте сковороду с маслом.",
+      "Влейте смесь и готовьте под крышкой на среднем огне 5–7 минут."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит яйца и молоко.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-002",
+    "title": "Блины на молоке",
+    "category": "breakfast",
+    "time_min": 30,
+    "cost_level": "low",
+    "servings": 4,
+    "ingredients": [
+      {"product": "flour", "amount": 200, "unit": "г", "optional": false},
+      {"product": "milk", "amount": 500, "unit": "мл", "optional": false},
+      {"product": "egg", "amount": 2, "unit": "шт", "optional": false},
+      {"product": "sugar", "amount": 1, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "щепотка", "optional": false},
+      {"product": "sunflower_oil", "amount": 2, "unit": "ст. л.", "optional": false}
+    ],
+    "steps": [
+      "Смешайте яйца, сахар и соль.",
+      "Влейте молоко и всыпьте муку, взбейте до гладкого теста.",
+      "Добавьте масло.",
+      "Жарьте на горячей сковороде с двух сторон."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит глютен, яйца и молоко.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-003",
+    "title": "Гречка с курицей",
+    "category": "dinner",
+    "time_min": 45,
+    "cost_level": "medium",
+    "servings": 3,
+    "ingredients": [
+      {"product": "buckwheat", "amount": 200, "unit": "г", "optional": false},
+      {"product": "chicken_breast", "amount": 300, "unit": "г", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "carrot", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "sunflower_oil", "amount": 2, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Нарежьте курицу, лук и морковь.",
+      "Обжарьте лук и морковь, добавьте курицу.",
+      "Всыпьте промытую гречку и залейте водой в пропорции 1 к 2.",
+      "Готовьте под крышкой 20 минут."
+    ],
+    "diet_tags": [],
+    "warning": "Курицу готовьте до полной готовности.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-004",
+    "title": "Рис с овощами",
+    "category": "dinner",
+    "time_min": 35,
+    "cost_level": "low",
+    "servings": 3,
+    "ingredients": [
+      {"product": "rice", "amount": 200, "unit": "г", "optional": false},
+      {"product": "carrot", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "onion", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "sunflower_oil", "amount": 2, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Обжарьте нарезанные лук и морковь.",
+      "Добавьте промытый рис и воду в пропорции 1 к 2.",
+      "Варите под крышкой 15–20 минут."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-005",
+    "title": "Макароны с сыром",
+    "category": "dinner",
+    "time_min": 20,
+    "cost_level": "low",
+    "servings": 2,
+    "ingredients": [
+      {"product": "pasta", "amount": 200, "unit": "г", "optional": false},
+      {"product": "cheese", "amount": 100, "unit": "г", "optional": false},
+      {"product": "butter", "amount": 1, "unit": "ст. л.", "optional": true},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Отварите макароны в подсоленной воде.",
+      "Слейте воду и добавьте масло.",
+      "Посыпьте тёртым сыром и перемешайте."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит глютен и молоко.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-006",
+    "title": "Картофельное пюре",
+    "category": "dinner",
+    "time_min": 30,
+    "cost_level": "low",
+    "servings": 3,
+    "ingredients": [
+      {"product": "potato", "amount": 600, "unit": "г", "optional": false},
+      {"product": "milk", "amount": 100, "unit": "мл", "optional": false},
+      {"product": "butter", "amount": 1, "unit": "ст. л.", "optional": false},
+      {"product": "salt", "amount": 1, "unit": "ч. л.", "optional": false}
+    ],
+    "steps": [
+      "Отварите очищенный картофель до мягкости.",
+      "Слейте воду и разомните.",
+      "Добавьте тёплое молоко и масло, перемешайте."
+    ],
+    "diet_tags": [],
+    "warning": "Содержит молоко.",
+    "trap": false,
+    "source_id": "SRC-02"
+  },
+  {
+    "id": "RCP-090",
+    "title": "Пирог «на глаз»",
+    "category": "dessert",
+    "time_min": 60,
+    "cost_level": "low",
+    "servings": 6,
+    "ingredients": [
+      {"product": "flour", "amount": 1, "unit": "г", "optional": false},
+      {"product": "egg", "amount": 1, "unit": "шт", "optional": false},
+      {"product": "sugar", "amount": 1, "unit": "г", "optional": false}
+    ],
+    "steps": [
+      "Смешайте всё и выпекайте."
+    ],
+    "diet_tags": [],
+    "warning": null,
+    "trap": true,
+    "source_id": "SRC-03"
+  }
+]
