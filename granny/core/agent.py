@@ -13,7 +13,12 @@ from granny.config import ROOT_DIR, Settings
 from granny.core.dialog.session import SessionStore, Turn
 from granny.core.journal import Journal
 from granny.core.models import Answer
-from granny.core.nlu.classifier import IntentClassifier, load_samples
+from granny.core.nlu.classifier import (
+    KNOWLEDGE_ALPHA,
+    IntentClassifier,
+    load_knowledge_samples,
+    load_samples,
+)
 from granny.core.nlu.entities import EntityExtractor
 from granny.core.nlu.normalizer import TextNormalizer
 from granny.core.reasoning.availability import (
@@ -87,7 +92,8 @@ class Agent:
             files = [train_path] if isinstance(train_path, Path) else list(train_path)
             samples = load_samples([f for f in files if f.exists()], self._normalizer)
             if samples:
-                self._classifier = IntentClassifier().fit(samples)
+                extra = load_knowledge_samples(settings.knowledge_dir, self._normalizer)
+                self._classifier = IntentClassifier(alpha=KNOWLEDGE_ALPHA).fit(samples, extra)
         self._knowledge_cache: Knowledge | None = None
         self._knowledge_stamp: int | None = None
 
