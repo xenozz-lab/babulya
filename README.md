@@ -164,7 +164,7 @@ python -m granny
 ### Проверки
 
 ```bash
-pytest                      # все тесты (85), включая «работает без интернета»
+pytest                      # все тесты (128), включая «работает без интернета»
 ruff check .                # линтер
 python scripts/check_base.py --dir data/demo --sources data/demo/sources.json --no-limits   # демо-база
 python scripts/check_base.py            # настоящая база (data/knowledge, data/SOURCES.md), проверяет и объём
@@ -177,6 +177,18 @@ python scripts/eval_intent.py           # точность классифика�
 2. `python scripts/check_base.py` — должно быть `OK`.
 3. `python scripts/seed_db.py` — загрузка в SQLite (безопасно запускать повторно). Для демо: `python scripts/seed_db.py --demo`.
 4. Когда база готова: `python scripts/freeze_base.py` создаст `data/knowledge.lock` (хеш). CI будет падать, если базу изменили без обновления хеша.
+
+### Обслуживание БД
+
+```bash
+python scripts/db_tools.py backup            # резервная копия в backups/
+python scripts/db_tools.py restore --yes     # восстановить из самой новой
+python scripts/db_tools.py reset --yes       # пересоздать БД из базы знаний
+python scripts/db_tools.py check-lock        # база не менялась после фиксации?
+python scripts/eval_control.py --report-dir output   # контрольный набор + CSV, графики, сводка
+python scripts/check_release.py              # проверка перед релизом
+```
+Перед `restore` и `reset` программа сама делает страховочную копию. Подробнее: `docs/TZ/database.md`.
 
 ### Отчёты
 
@@ -235,6 +247,8 @@ config.json           хост, порт, пороги, маркеры
 | GET | `/api/reports/session.csv` | CSV-отчёт |
 | POST | `/api/session/reset` | сбросить ограничения сессии |
 
+(Все маршруты реализованы; полный список с примерами — `docs/TZ/api.md`.)
+
 ### Правила проекта (из ТЗ)
 
 - Никаких сетевых вызовов, `os.system`, `subprocess`, `eval` в логике (проверяет `tests/test_offline.py`).
@@ -246,6 +260,10 @@ config.json           хост, порт, пороги, маркеры
 
 Tech Lead и Backend — Абдусаламов Амир; Frontend и ядро агента — Соколов Арсений; Аналитик (база знаний) — Глушкова Татьяна, Аким; Документация — Максим; Тестирование — Михаил.
 
+### Защита `main`
+
+PR + 1 одобрение + зелёный CI. Скриншот настроек (Settings → Branches → Branch protection rules) добавьте сюда: `docs/img/main-protection.png`.
+
 ### Версии
 
-См. `CHANGELOG.md`. Текущая версия — 0.2.0.
+См. `CHANGELOG.md`. Текущая версия — 1.0.0.

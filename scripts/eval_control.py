@@ -40,6 +40,7 @@ def main() -> int:
     parser.add_argument("--control", type=Path, default=DEFAULT_CONTROL, help="JSON с контрольными вопросами")
     parser.add_argument("--knowledge", type=Path, default=None, help="папка базы знаний (по умолчанию из config.json)")
     parser.add_argument("--min-intent", type=float, default=None, help="порог точности намерения")
+    parser.add_argument("--report-dir", type=Path, default=None, help="сохранить session.csv, 3 PNG и agent_log.jsonl с этого прогона")
     parser.add_argument("--max-p95", type=float, default=2.0, help="порог времени ответа, с (по ТЗ 2 с)")
     args = parser.parse_args()
 
@@ -54,7 +55,26 @@ def main() -> int:
         db = Path(tmp) / "control.db"
         seed_database(db, ROOT / "granny" / "db" / "schema.sql", knowledge_dir, ROOT / "data" / "SOURCES.md")
         settings = replace(settings, db_path=db, knowledge_dir=knowledge_dir)
-        report = run_control_set(Agent(settings, Repository(db)), cases)
+        repo = Repository(db)
+        journal = None
+        if args.report_dir:
+            from granny.core.journal import Journal
+
+            args.report_dir.mkdir(parents=True, exist_ok=True)
+            log = args.report_dir / "agent_log.jsonl"
+            log.unlink(missing_ok=True)
+            journal = Journal(log)
+        agent = Agent(settings, repo, journal=journal)
+        report = run_control_set(agent, cases)
+        if args.report_dir:
+            from granny.reports.charts import build_charts
+            from granny.reports.session_csv import build_csv
+            from granny.reports.stats import build_summary, format_console
+
+            summary = build_summary(repo, agent.normalizer)
+            (args.report_dir / "session.csv").write_text(build_csv(repo), encoding="utf-8-sig", newline="")
+            build_charts(summary, args.report_dir / "charts")
+            print(format_console(summary) + "\n")
 
     print(f"Контрольных вопросов: {report.total}, пройдено: {report.passed:.3f}")
     print(f"источник ответа:      {_fmt(report.source_accuracy)}")

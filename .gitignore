@@ -23,6 +23,7 @@ data/granny.db-shm
 
 # Логи и результаты работы агента
 
+backups/
 output/*
 !output/.gitkeep
 *.log

@@ -28,7 +28,7 @@ jobs:
       - name: Проверка базы знаний (check_base.py)
         run: |
           if [ -f data/knowledge/tips.json ]; then
-            python scripts/check_base.py
+            python scripts/check_base.py --check-lock
           else
             echo "data/knowledge/tips.json ещё нет, проверка пропущена"
           fi
