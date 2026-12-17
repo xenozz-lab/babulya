@@ -1,4 +1,12 @@
-"""Классификатор намерений: наивный Байес по леммам (без внешних библиотек)."""
+"""Определение темы вопроса (наивный Байес, написан вручную).
+
+Идея: считаем, какие слова чаще встречаются в каждой теме, и для нового вопроса
+выбираем тему, которой его слова подходят лучше всего.
+
+Кроме подписанных вопросов слова берутся и из самой базы знаний (AI-05): у совета
+уже указан раздел, а рецепт — всегда «рецепты». Карточки добавляют слова к темам, но
+не влияют на то, какие темы чаще спрашивают (это считается только по вопросам).
+"""
 
 from __future__ import annotations
 
@@ -11,6 +19,15 @@ from pathlib import Path
 from typing import Any
 
 from granny.config import INTENTS
+
+# Прибавка к счётчику каждого слова, чтобы редкое слово не обнуляло тему целиком.
+# Подобрана на 309 вопросах (scripts/eval_intent.py): точность 77,7 % → 82,5 %.
+KNOWLEDGE_ALPHA = 0.3
+
+# Разделы базы, которые не берём в учёбу. В «другом» лежат советы про запахи, одежду
+# про запахи, одежду и окна, которые перетягивают вопросы про уборку
+# («Как убрать запах из холодильника?» уходил в other).
+KNOWLEDGE_SKIP_SECTIONS = frozenset({"other"})
 
 
 class IntentClassifier:
@@ -27,12 +44,26 @@ class IntentClassifier:
     def is_trained(self) -> bool:
         return bool(self._priors)
 
-    def fit(self, samples: Iterable[tuple[list[str], str]]) -> IntentClassifier:
+    def fit(
+        self,
+        samples: Iterable[tuple[list[str], str]],
+        extra: Iterable[tuple[list[str], str]] = (),
+    ) -> IntentClassifier:
+        """Учит модель.
+
+        ``samples`` — вопросы с темой: из них берутся слова и то, как часто спрашивают каждую тему.
+        ``extra`` — дополнительные тексты (карточки базы): из них берутся только слова.
+        """
         docs: Counter[str] = Counter()
         self._counts = {}
         for lemmas, label in samples:
             docs[label] += 1
             self._counts.setdefault(label, Counter()).update(lemmas)
+        if not docs:
+            raise ValueError("Нет размеченных вопросов для обучения")
+        for lemmas, label in extra:
+            if label in docs:
+                self._counts[label].update(lemmas)
         total_docs = sum(docs.values())
         self._priors = {label: math.log(n / total_docs) for label, n in docs.items()}
         self._totals = {label: sum(c.values()) for label, c in self._counts.items()}
@@ -58,6 +89,36 @@ class IntentClassifier:
         top = scores[best]
         norm = sum(math.exp(v - top) for v in scores.values())
         return best, 1.0 / norm
+
+
+def _read_json_list(path: Path) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    return data if isinstance(data, list) else []
+
+
+def load_knowledge_samples(knowledge_dir: Path, normalizer: Any) -> list[tuple[list[str], str]]:
+    """Тексты из базы знаний для учёбы.
+
+    Совет: название, теги и текст, тема = его ``section``. Ловушки и разделы из
+    ``KNOWLEDGE_SKIP_SECTIONS`` пропускаются.
+    Рецепт: «рецепт» + название, тема = ``recipes``. Если файла нет — пустой список.
+    """
+    samples: list[tuple[list[str], str]] = []
+    for tip in _read_json_list(knowledge_dir / "tips.json"):
+        section = tip.get("section")
+        if tip.get("trap") or section not in INTENTS or section in KNOWLEDGE_SKIP_SECTIONS:
+            continue
+        text = " ".join([tip.get("title", ""), *tip.get("tags", []), tip.get("body", "")])
+        lemmas = normalizer.normalize(text)
+        if lemmas:
+            samples.append((lemmas, section))
+    for recipe in _read_json_list(knowledge_dir / "recipes.json"):
+        title = recipe.get("title")
+        if title:
+            samples.append((normalizer.normalize(f"рецепт {title}"), "recipes"))
+    return samples
 
 
 def _same_question_key(text: str) -> str:
