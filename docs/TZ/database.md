@@ -181,3 +181,18 @@ erDiagram
     RECIPES ||--o{ RECIPE_INGREDIENTS : "состав"
     PRODUCTS ||--o{ RECIPE_INGREDIENTS : "состав"
 ```
+
+## Резервное копирование и сброс (BE-09)
+
+Команды выполняются при остановленном приложении (`scripts/db_tools.py`, код — `granny/db/maintenance.py`):
+
+| Команда | Действие |
+|---|---|
+| `python scripts/db_tools.py backup` | `backups/backup_YYYY-MM-DD_HH-MM-SS.sqlite` (SQLite Backup API + `PRAGMA integrity_check`) |
+| `python scripts/db_tools.py list` | список копий, новые первыми |
+| `python scripts/db_tools.py restore [ФАЙЛ] --yes` | восстановление (по умолчанию из самой новой); прежняя БД сохраняется как `*_before-restore` |
+| `python scripts/db_tools.py clear-user-data --yes` | очистка `inventory`, `favorites`, `query_history`, `action_log`; карточки остаются |
+| `python scripts/db_tools.py reset [--demo] --yes` | БД создаётся заново из `data/knowledge` (или `data/demo`); прежняя сохраняется как `*_before-reset` |
+| `python scripts/db_tools.py check-lock` | сверка хеша базы знаний с `data/knowledge.lock` |
+
+Без `--yes` в неинтерактивном режиме разрушающие команды ничего не делают. Папка `backups/` и файлы `*.sqlite` исключены из git.
