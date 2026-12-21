@@ -70,19 +70,36 @@ class IntentClassifier:
         self._vocab = {w for c in self._counts.values() for w in c}
         return self
 
-    def predict(self, lemmas: list[str]) -> tuple[str, float]:
-        """Возвращает (намерение, уверенность 0..1). Без известных слов уверенность 0."""
-        if not self.is_trained:
-            raise RuntimeError("Классификатор не обучен")
-        known = [w for w in lemmas if w in self._vocab]
-        scores: dict[str, float] = {}
+    def _scores(self, known: list[str]) -> dict[str, float]:
         size = len(self._vocab)
+        scores: dict[str, float] = {}
         for label in sorted(self._priors):
             score = self._priors[label]
             denominator = self._totals[label] + self._alpha * size
             for word in known:
                 score += math.log((self._counts[label][word] + self._alpha) / denominator)
             scores[label] = score
+        return scores
+
+    def probabilities(self, lemmas: list[str]) -> dict[str, float]:
+        """Доля каждой темы (сумма 1). Без известных слов у всех тем 0: опираться не на что."""
+        if not self.is_trained:
+            raise RuntimeError("Классификатор не обучен")
+        known = [w for w in lemmas if w in self._vocab]
+        if not known:
+            return {label: 0.0 for label in sorted(self._priors)}
+        scores = self._scores(known)
+        top = max(scores.values())
+        weights = {label: math.exp(v - top) for label, v in scores.items()}
+        total = sum(weights.values())
+        return {label: w / total for label, w in weights.items()}
+
+    def predict(self, lemmas: list[str]) -> tuple[str, float]:
+        """Возвращает (намерение, уверенность 0..1). Без известных слов уверенность 0."""
+        if not self.is_trained:
+            raise RuntimeError("Классификатор не обучен")
+        known = [w for w in lemmas if w in self._vocab]
+        scores = self._scores(known)
         best = max(sorted(scores), key=scores.__getitem__)
         if not known:
             return best, 0.0

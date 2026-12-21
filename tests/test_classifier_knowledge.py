@@ -82,3 +82,13 @@ def test_knowledge_improves_leave_one_out_accuracy() -> None:
     base, boosted = loo([], 1.0), loo(extra, KNOWLEDGE_ALPHA)
     assert boosted > base
     assert boosted >= 0.8
+
+
+def test_probabilities_sum_to_one_and_match_predict() -> None:
+    samples = [(["накипь", "чайник"], "cleaning"), (["борщ", "варить"], "recipes"), (["хранить", "хлеб"], "storage")]
+    clf = IntentClassifier().fit(samples)
+    probs = clf.probabilities(["накипь"])
+    assert abs(sum(probs.values()) - 1.0) < 1e-9
+    intent, confidence = clf.predict(["накипь"])
+    assert max(probs, key=probs.get) == intent and abs(probs[intent] - confidence) < 1e-9
+    assert set(clf.probabilities(["незнакомое"]).values()) == {0.0}

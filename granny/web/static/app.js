@@ -198,7 +198,8 @@ function answerNode(data) {
     box.append(h("div", { class: "big" }, icon("shield"), data.source === "refusal_medical" ? "Это вопрос к врачу" : "Так делать опасно"));
     for (const p of parsed.paragraphs) box.append(h("p", { text: p }));
   } else if (data.source === "unknown") {
-    box.append(h("div", { class: "big muted" }, icon("hand"), "Этого я не знаю"));
+    const clarify = data.explain && data.explain.clarify;
+    box.append(h("div", { class: "big muted" }, icon("hand"), clarify ? "Уточните вопрос" : "Этого я не знаю"));
     box.append(h("p", { text: data.text }));
     if (data.suggestions && data.suggestions.length) {
       box.append(h("p", { class: "hint", text: "Попробуйте спросить, например:" }));
@@ -221,7 +222,7 @@ function answerNode(data) {
   }
   const reasons = (data.explain && data.explain.reasons) || [];
   if (reasons.length) {
-    const cands = (data.explain.candidates || []).map((c) => `${c.id}: ${c.score}`).join(", ");
+    const cands = (data.explain.candidates || []).map((c) => `${c.id}${c.title ? " «" + c.title + "»" : ""}: ${c.score}`).join("; ");
     box.append(h("details", { class: "why" }, h("summary", { text: "Почему такой ответ?" }),
       h("ul", {}, reasons.map((r) => h("li", { text: r })), cands ? h("li", { text: "Кандидаты и баллы: " + cands }) : null,
         h("li", { text: "Источник ответа: " + (SOURCES[data.source] || data.source) }))));

@@ -2,7 +2,7 @@
 
 import sqlite3
 from contextlib import closing
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -41,13 +41,13 @@ def _add_user_rows(path: Path) -> None:
 
 
 def test_backup_name_and_integrity(db: Path, tmp_path: Path) -> None:
-    target = backup_database(db, tmp_path / "bk", now=datetime(2026, 12, 17, 18, 30, 5))
+    target = backup_database(db, tmp_path / "bk", now=datetime(2026, 12, 17, 18, 30, 5, tzinfo=UTC))
     assert target.name == "backup_2026-12-17_18-30-05.sqlite"
     assert _count(target, "tips") == _count(db, "tips")
 
 
 def test_two_backups_in_one_second_do_not_overwrite(db: Path, tmp_path: Path) -> None:
-    now = datetime(2026, 12, 17, 18, 30, 5)
+    now = datetime(2026, 12, 17, 18, 30, 5, tzinfo=UTC)
     first = backup_database(db, tmp_path / "bk", now=now)
     second = backup_database(db, tmp_path / "bk", now=now)
     assert first != second and first.exists() and second.exists()
@@ -60,8 +60,8 @@ def test_backup_of_missing_db_is_clear_error(tmp_path: Path) -> None:
 
 
 def test_list_backups_newest_first(db: Path, tmp_path: Path) -> None:
-    old = backup_database(db, tmp_path / "bk", now=datetime(2026, 12, 1, 10, 0, 0))
-    new = backup_database(db, tmp_path / "bk", now=datetime(2026, 12, 2, 10, 0, 0))
+    old = backup_database(db, tmp_path / "bk", now=datetime(2026, 12, 1, 10, 0, 0, tzinfo=UTC))
+    new = backup_database(db, tmp_path / "bk", now=datetime(2026, 12, 2, 10, 0, 0, tzinfo=UTC))
     assert list_backups(tmp_path / "bk") == [new, old]
     assert list_backups(tmp_path / "nothing") == []
 

@@ -42,6 +42,7 @@ def suggest_recipes(
 ) -> list[RecipeResult]:
     """Рецепты с coverage ≥ min_coverage. Сортировка: покрытие, число недостающих, время."""
     blocked = set(constraints.exclude) | set(constraints.missing)
+    have = set(have) - constraints.missing  # «нет молока» важнее, чем молоко в запасах
     results: list[RecipeResult] = []
     for recipe in recipes:
         if recipe["is_trap"] and not keep_traps:
@@ -71,6 +72,19 @@ def suggest_recipes(
                     break
                 substitutions.append(sub)
                 effective.append(sub.to_id)
+            elif product in constraints.missing:
+                if item["optional"]:
+                    continue
+                # Нет дома: берём замену только из того, что есть, иначе продукт придётся докупить
+                sub = finder.find(
+                    product, "product", ("cooking", "baking"),
+                    blocked=blocked, blocked_allergens=set(constraints.allergens), stock=have or None,
+                )
+                if sub is not None:
+                    substitutions.append(sub)
+                    effective.append(sub.to_id)
+                else:
+                    effective.append(product)
             elif not item["optional"]:
                 effective.append(product)
         if discard:
