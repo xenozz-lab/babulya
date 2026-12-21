@@ -7,6 +7,7 @@ from granny.core.responder.templates import (
     compose_answer,
     compose_recipe_answer,
     lower_name,
+    substitution_line,
 )
 
 EGG_TO_BANANA = Substitution("SUB-001", "product", "egg", "banana", "Яйцо", "Банан")
@@ -65,7 +66,7 @@ def test_answer_lists_substitutions_needs_and_related_cards() -> None:
     text, _ = compose_answer(
         [_tip(), other], substitutions=[EGG_TO_BANANA], needs=["сода"], needs_label="Нужно докупить"
     )
-    assert "Вместо яйцо используем банан (#SUB-001)." in text
+    assert "Вместо яйца используем банан (#SUB-001)." in text
     assert "Нужно докупить: сода." in text
     assert "Ещё по теме: Как отмыть чайник (CL-002)." in text
     assert text.endswith("Основано на карточках: CL-001, CL-002.")
@@ -76,14 +77,40 @@ def test_recipe_answer_with_allergens_missing_and_alternatives() -> None:
                            missing=["milk"])
     alt = SimpleNamespace(recipe=_recipe(id="RCP-002", title="Блины"), substitutions=[], missing=[])
     text, warnings = compose_recipe_answer([best, alt], {"milk": "Молоко"})
-    assert warnings == ["Яйца должны быть свежими.", "в рецепте есть аллергены: egg, milk"]
+    # яйцо заменили на банан, поэтому «яйца» в списке аллергенов больше нет
+    assert warnings == ["Яйца должны быть свежими.", "в рецепте есть аллергены: молоко"]
     lines = text.splitlines()
     assert lines[2] == "Омлет. Время: 10 мин, порций: 1."
-    assert "Вместо яйцо используем банан (#SUB-001)." in lines
+    assert "Вместо яйца используем банан (#SUB-001)." in lines
     assert "Не хватает: молоко." in lines
     assert "1. Взбейте яйца." in lines
     assert "Ещё варианты: Блины (RCP-002)." in lines
     assert lines[-1] == "Основано на карточках: RCP-001, RCP-002."
+
+
+def test_recipe_answer_lists_all_allergens_without_substitution() -> None:
+    best = SimpleNamespace(recipe=_recipe(), substitutions=[], missing=[])
+    _, warnings = compose_recipe_answer([best], {})
+    assert warnings == ["в рецепте есть аллергены: яйца, молоко"]
+
+
+def test_substitution_line_has_case_ratio_and_condition() -> None:
+    sub = Substitution(
+        "SUB-003", "product", "egg", "banana", "Яйцо", "Банан",
+        "1 яйцо на половину банана", "подходит для блинов",
+    )
+    text, _ = compose_answer([_tip()], substitutions=[sub])
+    assert (
+        "Вместо яйца используем банан (#SUB-003). Пропорция: 1 яйцо на половину банана. "
+        "Условие: подходит для блинов." in text.splitlines()
+    )
+
+
+def test_substitution_line_inflects_agent_names() -> None:
+    sub = Substitution("SUB-001", "agent", "citric_acid", "vinegar_9", "Лимонная кислота", "Уксус 9%")
+    assert substitution_line(sub) == "Вместо лимонной кислоты используем уксус 9% (#SUB-001)."
+    sub = Substitution("SUB-010", "agent", "scouring_powder", "baking_soda", "Мука пшеничная", "Пищевая сода")
+    assert substitution_line(sub) == "Вместо муки пшеничной используем пищевую соду (#SUB-010)."
 
 
 def test_recipe_answer_without_warnings() -> None:

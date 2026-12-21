@@ -1,0 +1,2 @@
+data/knowledge/*.json text eol=lf
+data/knowledge.lock text eol=lf

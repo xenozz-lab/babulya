@@ -70,7 +70,7 @@ def test_ask_uses_inventory_for_status(demo_client) -> None:
     demo_client.post("/api/inventory", json={"item_type": "agent", "item_id": "vinegar_9"})
     body = demo_client.post("/api/ask", json={"question": "Как убрать накипь в чайнике?"}).json()
     assert body["status"] == "substitute" and body["substitutions"][0]["id"] == "SUB-001"
-    assert "Вместо лимонная кислота используем уксус 9%" in body["text"]
+    assert "Вместо лимонной кислоты используем уксус 9%" in body["text"]
 
 
 def test_dangerous_combination_refused_with_rule_reason(demo_client) -> None:

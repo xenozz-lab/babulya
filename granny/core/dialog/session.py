@@ -25,6 +25,13 @@ class Session:
     history: deque[Turn]
     constraints: Constraints = field(default_factory=Constraints)
     last_intent: str | None = None
+    last_confidence: float = 0.0
+    # Тема последнего вопроса (AI-10): по ней понимаем уточнения вроде «а без яиц?».
+    # Леммы и id сущностей, без текста вопроса; живут только в памяти.
+    topic_lemmas: list[str] = field(default_factory=list)
+    topic_entities: list[str] = field(default_factory=list)
+    # Пожелания «быстро» и «недорого»: действуют, пока тема не сменилась.
+    prefs: dict[str, int | str] = field(default_factory=dict)
 
 
 class SessionStore:

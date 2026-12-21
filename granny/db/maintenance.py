@@ -46,7 +46,7 @@ def backup_database(db_path: Path, backup_dir: Path, now: datetime | None = None
     """Создаёт backup_YYYY-MM-DD_HH-MM-SS.sqlite и проверяет его целостность."""
     if not db_path.is_file():
         raise MaintenanceError(f"Нет файла базы данных: {db_path}")
-    stamp = (now or datetime.now()).strftime("%Y-%m-%d_%H-%M-%S")
+    stamp = (now or datetime.now().astimezone()).strftime("%Y-%m-%d_%H-%M-%S")
     target = backup_dir / f"{BACKUP_PREFIX}{stamp}{label}{BACKUP_SUFFIX}"
     counter = 1
     while target.exists():  # две копии в одну секунду не затирают друг друга

@@ -101,9 +101,9 @@ class CompatibilityChecker:
         order = {"danger": 0, "warning": 1}
         return sorted(found.values(), key=lambda c: (order.get(c.severity, 2), c.rule_id, c.a, c.b))
 
-    def danger_between(self, agents: list[str]) -> Conflict | None:
-        """Первое опасное сочетание среди перечисленных средств (для отказа по запросу)."""
-        for conflict in self.check(set(agents)):
+    def danger_between(self, agents: list[str], surfaces: list[str] | None = None) -> Conflict | None:
+        """Первое опасное сочетание среди перечисленных средств и поверхностей (для отказа по запросу)."""
+        for conflict in self.check(set(agents), set(surfaces or ())):
             if conflict.severity == "danger":
                 return conflict
         return None

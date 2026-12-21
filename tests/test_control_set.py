@@ -30,6 +30,7 @@ def test_control_set_has_at_least_30_questions() -> None:
 def test_kt2_intent_accuracy_and_reproducibility(agent) -> None:
     report = run_control_set(agent, load_control_set(ROOT / "data" / "nlu" / "control.json"))
     assert report.intent_accuracy >= 0.9
+    assert report.passed >= 0.95  # c31 («резать лук») пока в бэклоге, остальные проходят
     assert report.reproducibility == 1.0
     assert report.p95_seconds <= 2.0
 

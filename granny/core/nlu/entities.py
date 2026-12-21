@@ -82,6 +82,7 @@ class EntityExtractor:
                 if key and entity not in self._index.setdefault(key, []):
                     self._index[key].append(entity)
         self._max_len = max((len(k) for k in self._index), default=1)
+        self.known_lemmas: frozenset[str] = frozenset(w for key in self._index for w in key)
 
     def _split(self, lemmas: list[str]) -> list[Entity | str]:
         """Заменяет самые длинные совпадения со справочником на Entity."""

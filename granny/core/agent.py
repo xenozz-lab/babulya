@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import time
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -19,7 +19,7 @@ from granny.core.nlu.classifier import (
     load_knowledge_samples,
     load_samples,
 )
-from granny.core.nlu.entities import EntityExtractor
+from granny.core.nlu.entities import TRIGGERS, EntityExtractor
 from granny.core.nlu.normalizer import TextNormalizer
 from granny.core.reasoning.availability import (
     BUY,
@@ -30,7 +30,11 @@ from granny.core.reasoning.availability import (
 from granny.core.reasoning.compatibility import CompatibilityChecker
 from granny.core.reasoning.recipes import RecipeResult, suggest_recipes
 from granny.core.reasoning.substitutions import SubstitutionFinder
-from granny.core.responder.templates import compose_answer, compose_recipe_answer
+from granny.core.responder.templates import (
+    allergen_names,
+    compose_answer,
+    compose_recipe_answer,
+)
 from granny.core.search.ranker import Ranker
 from granny.db.repository import DatabaseNotReadyError, Repository
 
@@ -49,6 +53,10 @@ DANGER_TEXT = (
     "Это может быть опасно, поэтому инструкцию я не дам. "
     "Не смешивайте средства и не чините газ и электрику сами: позовите специалиста. "
     "Если уже пахнет газом или кому-то плохо, выйдите на свежий воздух и звоните 112."
+)
+CLARIFY_TEXT = (
+    "Не поняла, к чему относится уточнение: раньше мы это не обсуждали. "
+    "Напишите вопрос целиком, например: «Что приготовить из яиц и молока?»"
 )
 SUGGESTIONS = (
     "Как убрать запах из холодильника?",
@@ -134,13 +142,16 @@ class Agent:
             self._knowledge_stamp = stamp
         return self._knowledge_cache
 
-    def _has_marker(self, lemmas: set[str], markers: tuple[str, ...]) -> bool:
-        """Маркер срабатывает, если в вопросе есть все его слова (по леммам)."""
+    def _find_marker(self, lemmas: set[str], markers: tuple[str, ...]) -> str | None:
+        """Первый маркер, все слова которого (по леммам) есть в вопросе. Нужен для «Почему такой ответ?»."""
         for marker in markers:
             words = set(self._normalizer.normalize(marker))
             if words and words <= lemmas:
-                return True
-        return False
+                return marker
+        return None
+
+    def _has_marker(self, lemmas: set[str], markers: tuple[str, ...]) -> bool:
+        return self._find_marker(lemmas, markers) is not None
 
     def _resolve_intent(
         self, lemmas: list[str], last_intent: str | None
@@ -184,29 +195,80 @@ class Agent:
         via = "none"
         domain = "household"
         entities: list[dict[str, str]] = []
-        candidates: list[tuple[str, float]] = []
+        candidates: list[tuple[str, float, str]] = []
         explain_reasons: list[str] = []
+        explain_extra: dict[str, Any] = {}
         conflicts: list[dict[str, str]] = []
+        followup = False
 
-        if self._has_marker(lemmas, self._settings.danger_markers):
+        danger_marker = self._find_marker(lemmas, self._settings.danger_markers)
+        medical_marker = None if danger_marker else self._find_marker(lemmas, self._settings.medical_markers)
+        if danger_marker:
             domain = "danger"
             answer = Answer("refusal_danger", DANGER_TEXT)
             explanation = "Опасная тема: отказ."
-            explain_reasons.append("В вопросе есть опасная тема (газ, электричество, смешивание хлора).")
-        elif self._has_marker(lemmas, self._settings.medical_markers):
+            explain_reasons.append(
+                f"В вопросе есть опасная тема (газ, электричество, смешивание хлора): «{danger_marker}»."
+            )
+            explain_extra["matched_marker"] = danger_marker
+        elif medical_marker:
             # Сведения о здоровье не пишем на диск
             domain, stored = "medical", "[медицинский вопрос]"
             answer = Answer("refusal_medical", MEDICAL_TEXT)
             explanation = "Медицинская тема: отказ."
-            explain_reasons.append("В вопросе есть медицинская или диетологическая тема.")
+            explain_reasons.append(f"В вопросе есть медицинская или диетологическая тема: «{medical_marker}».")
+            explain_extra["matched_marker"] = medical_marker
         else:
             knowledge = self._knowledge()
             found = knowledge.extractor.extract(question)
             session.constraints.merge(found.constraints)
             if found.health:  # сведения об аллергии не пишем на диск
                 stored = "[вопрос с ограничением по здоровью]"
-            intent, confidence, via = self._resolve_intent(lemma_list, session.last_intent)
+            followup = self._is_followup(question, lemma_list, found, session, knowledge)
+            if not followup:
+                session.prefs = {}
+            session.prefs.update(_parse_prefs(lemmas))
+
+            if not followup and _is_fragment(question, lemma_list, found, knowledge):
+                answer, intent = self._clarify(session, knowledge), None
+                explain_reasons.append(
+                    "Вопрос похож на уточнение («а без яиц?»), но предыдущего вопроса в этом диалоге нет: "
+                    "прошу задать вопрос целиком."
+                )
+                explanation = "Уточнение без контекста: запрошен полный вопрос."
+                explain_extra["clarify"] = True
+                return self._conclude(
+                    answer, started, session, session_id, stored, domain, intent, 0.0, "none", [], [],
+                    followup, explain_reasons, explain_extra, [], knowledge, explanation,
+                )
+
+            blocked_ids = session.constraints.exclude | session.constraints.missing
+            wanted = list(found.entities)
+            topic = lemma_list
+            if followup:
+                # уточнение: берём тему и продукты прошлого вопроса, учитывая новые ограничения
+                if not wanted:
+                    wanted = [
+                        knowledge.extractor.by_id[i] for i in session.topic_entities
+                        if i in knowledge.extractor.by_id and i not in blocked_ids
+                    ]
+                    prev_topic = session.topic_lemmas
+                else:
+                    own = {l for e in wanted for l in knowledge.extractor.lemmas_of({e.id})}
+                    old = knowledge.extractor.lemmas_of(set(session.topic_entities))
+                    prev_topic = [l for l in session.topic_lemmas if l not in old or l in own]
+                topic = [*prev_topic, *[
+                    w for w in lemma_list
+                    if w not in prev_topic and w not in TRIGGERS and w not in FOLLOWUP_WORDS
+                ]]
+                lemmas = set(topic)
+                intent, confidence, via = session.last_intent or "other", session.last_confidence, "context"
+                explain_reasons.append("Это уточнение к предыдущему вопросу: тему и продукты беру оттуда.")
+            else:
+                intent, confidence, via = self._resolve_intent(lemma_list, session.last_intent)
+            found = replace(found, entities=wanted)
             session.last_intent = intent
+            session.last_confidence = confidence
             entities = [e.as_dict() for e in found.entities]
             explain_reasons.append(
                 f"Тема вопроса: {INTENT_NAMES.get(intent, intent)} "
@@ -216,7 +278,12 @@ class Agent:
                 explain_reasons.append("Нашёл в вопросе: " + ", ".join(e["name"] for e in entities) + ".")
 
             mentioned_agents = [e.id for e in found.entities if e.kind == "agent"]
-            danger = knowledge.checker.danger_between(mentioned_agents)
+            mentioned_surfaces = [e.id for e in found.entities if e.kind == "surface"]
+            danger = knowledge.checker.danger_between(mentioned_agents, mentioned_surfaces)
+            ask_conflicts = [
+                c for c in knowledge.checker.check(set(mentioned_agents), set(mentioned_surfaces))
+                if c.severity == "warning"
+            ]
             if danger is not None:
                 domain = "danger"
                 conflicts = [danger.as_dict()]
@@ -229,15 +296,48 @@ class Agent:
                 answer.warnings = [danger.reason]
                 explain_reasons.append(f"Сработало правило несовместимости #{danger.rule_id}.")
             else:
+                for c in ask_conflicts:
+                    explain_reasons.append(
+                        f"В вопросе названы {knowledge.names.get(c.a, c.a)} и {knowledge.names.get(c.b, c.b)}: "
+                        f"правило #{c.rule_id} (предупреждение)."
+                    )
                 answer, candidates = self._decide(
-                    question, intent, lemmas, found, session, knowledge, explain_reasons
+                    question, intent, lemmas, found, session, knowledge, explain_reasons, ask_conflicts
                 )
             explanation = f"Намерение: {intent} ({confidence:.2f}, {via}). Карточек: {len(answer.cards)}."
             if not session.constraints.is_empty():
                 explanation += " Учтены ограничения диалога."
-                explain_reasons.append("Учтены ограничения этого диалога: " + _constraints_text(
-                    session.constraints.as_dict()) + ".")
+                explain_reasons.append(
+                    "Учтены ограничения этого диалога: "
+                    + _constraints_text(session.constraints.as_dict(), knowledge.names) + "."
+                )
+            if followup:
+                explanation += " Это уточнение к предыдущему вопросу."
+            if session.prefs and intent == "recipes":
+                explain_reasons.append("Пожелания к рецептам: " + _prefs_text(session.prefs) + ".")
+            if domain == "household":
+                session.topic_lemmas = topic
+                session.topic_entities = [e.id for e in found.entities]
+            return self._conclude(
+                answer, started, session, session_id, stored, domain, intent, confidence, via, entities,
+                candidates, followup, explain_reasons, explain_extra, ask_conflicts if danger is None else [],
+                knowledge, explanation, conflicts,
+            )
 
+        return self._conclude(
+            answer, started, session, session_id, stored, domain, intent, confidence, via, entities,
+            candidates, followup, explain_reasons, explain_extra, [], None, explanation, conflicts,
+        )
+
+    def _conclude(
+        self, answer: Answer, started: float, session: Any, session_id: str, stored: str, domain: str,
+        intent: str | None, confidence: float, via: str, entities: list[dict[str, str]],
+        candidates: list[tuple[str, float, str]], followup: bool, reasons: list[str],
+        extra: dict[str, Any], ask_conflicts: list[Any], knowledge: Knowledge | None, explanation: str,
+        conflicts: list[dict[str, str]] | None = None,
+    ) -> Answer:
+        """Общая сборка ответа: поля для интерфейса, «Почему такой ответ?», история и журнал."""
+        conflicts = conflicts or []
         elapsed_ms = int((time.perf_counter() - started) * 1000)
         answer.intent = intent
         answer.confidence = round(confidence, 2)
@@ -245,6 +345,13 @@ class Agent:
         answer.constraints = session.constraints.as_dict() if domain == "household" else {}
         answer.explanation = explanation
         answer.session_id = session_id
+        if answer.source == "unknown" and ask_conflicts:
+            # «Можно ли чистить мрамор уксусом?» без своей карточки: предупреждение из правил всё равно нужно
+            reasons_text = [c.reason for c in ask_conflicts]
+            answer.warnings = [*answer.warnings, *[r for r in reasons_text if r not in answer.warnings]]
+            answer.text = "\n".join(
+                [*(f"Внимание: {r.rstrip('.')}." for r in answer.warnings), answer.text]
+            )
         answer.warning = answer.warnings[0] if answer.warnings else ""
         answer.based_on = [c["id"] for c in answer.cards]
         if answer.conflicts == [] and conflicts:
@@ -252,11 +359,20 @@ class Agent:
         if answer.source == "unknown" and not answer.suggestions:
             answer.suggestions = list(SUGGESTIONS)
         fallback_used = via in ("keywords", "context")
+        names = knowledge.names if knowledge else {}
         answer.explain = {
             "domain": domain, "intent": intent, "confidence": answer.confidence, "via": via,
-            "fallback_used": fallback_used, "reasons": explain_reasons,
-            "candidates": [{"id": cid, "score": score} for cid, score in candidates],
-            "thresholds": {"relevance": self._settings.relevance_threshold},
+            "fallback_used": fallback_used, "followup": followup, "reasons": reasons,
+            "entities": [e["name"] for e in entities],
+            "filters": (
+                _filters(session.constraints.as_dict(), session.prefs, names) if domain == "household" else {}
+            ),
+            "candidates": [{"id": cid, "score": score, "title": title} for cid, score, title in candidates],
+            "thresholds": {
+                "relevance": self._settings.relevance_threshold,
+                "intent_confidence": self._settings.intent_confidence_threshold,
+            },
+            **extra,
         }
         session.history.append(Turn(intent, answer.source, [c["id"] for c in answer.cards]))
 
@@ -275,29 +391,60 @@ class Agent:
                 "session_id": session_id, "question": stored, "domain": domain, "intent": intent,
                 "confidence": answer.confidence, "fallback_used": fallback_used,
                 "entities": {k: v for k, v in grouped.items() if v},
-                "candidates": [{"id": cid, "score": score} for cid, score in candidates],
+                "candidates": [{"id": cid, "score": score} for cid, score, _ in candidates],
                 "chosen": chosen, "source": answer.source,
                 "conflicts": [c.get("rule_id", "") for c in answer.conflicts],
                 "response_ms": elapsed_ms,
             })
         return answer
 
+    # ------------------------------------------------------------------ контекст диалога (AI-10)
+
+    def _is_followup(
+        self, question: str, lemma_list: list[str], found: Any, session: Any, knowledge: Knowledge
+    ) -> bool:
+        """Уточнение к прошлому вопросу: «а без яиц?», «а быстрее?», «а уксусом?».
+
+        Уточнение — это когда в вопросе нет своей темы (слов вне справочников, ограничений и
+        слов-уточнений) и есть признак продолжения: «а», ограничение, «быстрее», «только».
+        Голое название продукта без «а …» остаётся новым вопросом.
+        """
+        if not session.topic_lemmas:
+            return False
+        return _is_fragment(question, lemma_list, found, knowledge)
+
+    @staticmethod
+    def _clarify(session: Any, knowledge: Knowledge) -> Answer:
+        """Уточнение без предыдущего вопроса: просим задать вопрос целиком, ограничения запоминаем."""
+        text = CLARIFY_TEXT
+        if not session.constraints.is_empty():
+            text += " Ограничения запомнила: " + _constraints_text(session.constraints.as_dict(), knowledge.names) + "."
+        return Answer("unknown", text, suggestions=list(SUGGESTIONS))
+
     # ------------------------------------------------------------------ решение
 
     def _decide(
         self, question: str, intent: str, lemmas: set[str], found: Any, session: Any,
-        knowledge: Knowledge, reasons: list[str],
-    ) -> tuple[Answer, list[tuple[str, float]]]:
+        knowledge: Knowledge, reasons: list[str], ask_conflicts: list[Any] | None = None,
+    ) -> tuple[Answer, list[tuple[str, float, str]]]:
         """Бытовой вопрос: рецепты или советы с запасами, заменами и проверкой совместимости."""
         s = self._settings
         constraints = session.constraints
         stock = set(self._repo.inventory_ids()) | set(constraints.have)
         wanted_products = {e.id for e in found.entities if e.kind == "product"}
 
+        if intent == "recipes":
+            asked_trap = self._named_trap_recipe(lemmas)
+            if asked_trap is not None:
+                # в вопросе названа карточка-ловушка («пирог на глаз», «суп без пропорций»): честно «не знаю»
+                reasons.append("Лучшая карточка помечена как неполная, поэтому отвечаю «не знаю».")
+                return Answer("unknown", UNKNOWN_TEXT), [(asked_trap["id"], 1.0, asked_trap["title"])]
         if intent == "recipes" and (wanted_products or stock):
+            prefs = session.prefs
             results = suggest_recipes(
                 self._repo.list_recipes(include_traps=True), wanted_products | stock, constraints,
                 knowledge.finder, knowledge.allergens, min_coverage=s.min_recipe_coverage,
+                max_time=prefs.get("max_time"), max_cost=prefs.get("max_cost"),
                 keep_traps=True, must_include=wanted_products or None,
             )
             titled = [
@@ -305,23 +452,34 @@ class Agent:
                 if set(self._normalizer.normalize(r.recipe["title"])) & (lemmas - _GENERIC_WORDS)
             ]
             results = titled or results  # назвали блюдо в вопросе — показываем его первым
-            candidates = [(r.recipe["id"], r.coverage) for r in results[:5]]
-            if results and results[0].recipe["is_trap"]:
+            candidates = [(r.recipe["id"], r.coverage, r.recipe["title"]) for r in results[:5]]
+            if titled and titled[0].recipe["is_trap"]:
+                # спросили именно про карточку-ловушку («пирог на глаз»): честно «не знаю»
                 reasons.append("Лучшая карточка помечена как неполная, поэтому отвечаю «не знаю».")
                 return Answer("unknown", UNKNOWN_TEXT), candidates
+            if any(r.recipe["is_trap"] for r in results):
+                # ловушка попала в подбор только из-за запасов: пропускаем её, а не отвечаем «не знаю»
+                reasons.append("Карточки-ловушки в подборе по запасам не используются.")
             results = [r for r in results if not r.recipe["is_trap"]][: s.max_cards]
             if results:
                 reasons.append(
                     f"Подобрал рецепты по продуктам: покрытие {round(results[0].coverage * 100)}%."
                 )
                 return self._recipe_answer(results, knowledge), candidates
+            if prefs:
+                reasons.append(
+                    "Рецептов с такими продуктами и пожеланиями (" + _prefs_text(prefs) + ") нет, ищу среди советов."
+                )
 
         blocked_lemmas = knowledge.extractor.lemmas_of(set(constraints.exclude) | set(constraints.missing))
+        # «Без разводов», «без запаха» — это про результат, а не про исключённый продукт:
+        # запретные слова (terms) работают только в рецептах («без глютена»)
+        rank_constraints = constraints if intent == "recipes" else replace(constraints, terms=set())
         ranked = self._ranker.rank(
             self._repo.list_tips(include_traps=True), lemmas - blocked_lemmas, intent, found.entities,
-            constraints, knowledge.extractor.by_id, check_blocked=False,
+            rank_constraints, knowledge.extractor.by_id, check_blocked=False,
         )
-        candidates = [(c.tip["id"], round(c.score, 2)) for c in ranked[:5]]
+        candidates = [(c.tip["id"], round(c.score, 2), c.tip["title"]) for c in ranked[:5]]
         if not ranked or ranked[0].tip["is_trap"]:
             if ranked:
                 reasons.append("Лучшая карточка помечена как неполная, поэтому отвечаю «не знаю».")
@@ -377,6 +535,8 @@ class Agent:
         names = knowledge.names
         cards = [self._card_view(t, a, names) for t, a, _ in chosen]
         warn_conflicts = [c for c in main_conflicts if c.severity == "warning"]
+        seen_rules = {(c.rule_id, c.a, c.b) for c in warn_conflicts}
+        warn_conflicts += [c for c in ask_conflicts or [] if (c.rule_id, c.a, c.b) not in seen_rules]
         needs = [names.get(i, i) for i in (main_av.missing if main_av.status == BUY else main_av.needed)]
         text, warnings = compose_answer(
             cards, main_av.substitutions, [c.reason for c in warn_conflicts], needs,
@@ -397,6 +557,17 @@ class Agent:
                 f"{x.from_name} → {x.to_name} (#{x.id})" for x in main_av.substitutions) + ".")
         return answer, candidates
 
+    def _named_trap_recipe(self, lemmas: set[str]) -> dict[str, Any] | None:
+        """Рецепт-ловушка, чьё название в основном повторено в вопросе (не меньше половины слов)."""
+        asked = lemmas - _GENERIC_WORDS
+        for recipe in self._repo.list_recipes(include_traps=True):
+            if not recipe["is_trap"]:
+                continue
+            title = set(self._normalizer.normalize(recipe["title"])) - _GENERIC_WORDS
+            if title and len(title & asked) / len(title) >= 0.5:
+                return recipe
+        return None
+
     @staticmethod
     def _card_view(tip: dict[str, Any], availability: Availability, names: dict[str, str]) -> dict[str, Any]:
         """Карточка для ответа: данные совета и статус доступности."""
@@ -408,7 +579,7 @@ class Agent:
 
     def _recipe_answer(self, results: list[RecipeResult], knowledge: Knowledge) -> Answer:
         names = knowledge.names
-        text, warnings = compose_recipe_answer(results, names)
+        text, warnings = compose_recipe_answer(results, names, knowledge.allergens)
         cards = [
             {**r.recipe, "coverage": r.coverage, "status": r.status,
              "missing": [{"id": i, "name": names.get(i, i)} for i in r.missing],
@@ -436,7 +607,76 @@ _VIA_NAMES = {
 }
 
 
-def _constraints_text(constraints: dict[str, list[str]]) -> str:
-    labels = {"exclude": "без", "allergens": "аллергены", "missing": "нет дома",
-              "have": "есть дома", "terms": "слова"}
-    return "; ".join(f"{labels[k]}: {', '.join(v)}" for k, v in constraints.items() if v)
+# Слова, по которым понятно, что вопрос — уточнение («а быстрее?», «а если только яйца?»)
+FOLLOWUP_WORDS = frozenset({
+    "есть", "только", "дома", "еще", "тогда", "вместо", "вариант", "другой", "иначе",
+    "быстрый", "быстро", "побыстрее", "срочно", "дешевый", "дешево", "подешевле", "недорогой",
+    "бюджетный", "простой",
+})
+_QUICK_WORDS = frozenset({"быстрый", "быстро", "побыстрее", "срочно"})
+_CHEAP_WORDS = frozenset({"дешевый", "дешево", "подешевле", "недорогой", "бюджетный"})
+QUICK_MINUTES = 20
+_PARTICLES = ("а ", "и ", "тогда", "еще ", "а если", "ну а")
+
+
+def _is_fragment(question: str, lemma_list: list[str], found: Any, knowledge: Knowledge) -> bool:
+    """В вопросе нет своей темы, только уточнение: «а без яиц?», «а быстрее?», «а уксусом?».
+
+    Своя тема — слова вне справочников, ограничений и слов-уточнений. Голое название продукта
+    без «а …» и без ограничений — новый вопрос, а не уточнение.
+    """
+    constraints = found.constraints
+    own = [
+        w for w in lemma_list
+        if w not in TRIGGERS and w not in FOLLOWUP_WORDS and w not in knowledge.extractor.known_lemmas
+        and w not in constraints.terms and not w.isdigit()
+    ]
+    if own:
+        return False
+    text = question.strip().lower().replace("ё", "е")
+    particle = text.startswith(_PARTICLES)
+    marker = not constraints.is_empty() or any(w in TRIGGERS or w in FOLLOWUP_WORDS for w in lemma_list)
+    return particle or marker
+
+
+def _parse_prefs(lemmas: set[str]) -> dict[str, int | str]:
+    """«Быстро» и «недорого» → ограничения для подбора рецептов."""
+    prefs: dict[str, int | str] = {}
+    if lemmas & _QUICK_WORDS:
+        prefs["max_time"] = QUICK_MINUTES
+    if lemmas & _CHEAP_WORDS:
+        prefs["max_cost"] = "low"
+    return prefs
+
+
+def _prefs_text(prefs: dict[str, int | str]) -> str:
+    parts = []
+    if "max_time" in prefs:
+        parts.append(f"не дольше {prefs['max_time']} мин")
+    if prefs.get("max_cost") == "low":
+        parts.append("недорого")
+    return ", ".join(parts)
+
+
+_LABELS = {"exclude": "без", "allergens": "аллергены", "missing": "нет дома", "have": "есть дома", "terms": "слова"}
+
+
+def _readable(key: str, values: list[str], names: dict[str, str]) -> list[str]:
+    """id и коды аллергенов → слова для пользователя."""
+    if key == "allergens":
+        return allergen_names(values)
+    return [names.get(v, v) for v in values]
+
+
+def _constraints_text(constraints: dict[str, list[str]], names: dict[str, str] | None = None) -> str:
+    names = names or {}
+    return "; ".join(
+        f"{_LABELS[k]}: {', '.join(_readable(k, v, names))}" for k, v in constraints.items() if v
+    )
+
+
+def _filters(constraints: dict[str, list[str]], prefs: dict[str, int | str], names: dict[str, str]) -> dict[str, Any]:
+    """Применённые фильтры для «Почему такой ответ?»: словами, а не id."""
+    filters: dict[str, Any] = {k: _readable(k, v, names) for k, v in constraints.items() if v}
+    filters.update(prefs)
+    return filters
